@@ -287,9 +287,9 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .faq h3{font-size:17px}
 .faq p{color:var(--mute);margin-top:8px;font-size:15px}
 /* final, otra vez en llamas */
-#descargar{overflow:hidden;isolation:isolate;padding-bottom:clamp(200px,24vw,300px)}
-#fuego2{position:absolute;left:0;right:0;bottom:0;width:100%;height:78%;pointer-events:none;z-index:-1}
-#descargar::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 46% at 28% 30%,rgba(5,3,4,.75),transparent 70%)}
+#pide{overflow:hidden;isolation:isolate;padding-bottom:clamp(200px,24vw,300px)}
+#fuego2{position:absolute;left:0;right:0;bottom:0;width:100%;height:min(78%,720px);pointer-events:none;z-index:-1}
+#pide::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 46% at 28% 30%,rgba(5,3,4,.75),transparent 70%)}
 .final{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
 .final img{border-radius:16px;border:1px solid rgba(255,140,80,.4);box-shadow:0 30px 90px -30px rgba(225,6,0,.8)}
 .pasos3{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px;counter-reset:p}
@@ -419,12 +419,20 @@ html.gr-on #chispas{z-index:61}
 @media(max-width:480px){.galeria{gap:16px 12px}.vid h3{font-size:13px}.vid p{font-size:12px}.vid .dur{font-size:11px;right:6px;bottom:6px}.distinto{grid-template-columns:minmax(0,1fr)}}
 /* Formulario de contacto (14-dic): no hay servidor. Al enviar se abre WhatsApp (o el correo) con el mensaje ya
    escrito; el número y el correo salen del pie (#contacto), como la burbuja. La página no guarda nada. */
-.pide{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:start}
+.pide{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto 1fr;grid-template-areas:"txt form" "ya form";column-gap:clamp(24px,4vw,56px);row-gap:0;align-items:start}
+.pide-txt{grid-area:txt}
+.pide .fcaja{grid-area:form}
+.pide .yatengo{grid-area:ya}
 .pide h2{margin-bottom:14px}
 .pide .como{display:grid;gap:14px;margin-top:26px;padding:0;list-style:none;counter-reset:c}
 .pide .como li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;color:var(--mute);font-size:16px}
 .pide .como li::before{content:counter(c);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);color:var(--gold);font:700 15px/1 "Space Grotesk",sans-serif}
 .pide .como b{display:block;color:var(--ink)}
+.yatengo{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:15px;scroll-margin-top:120px}
+.yatengo b{color:var(--ink)}
+.yatengo a{color:var(--gold);font-weight:700;text-underline-offset:3px}
+.yatengo a:hover{color:#fff}
+.yatengo small{display:block;margin-top:4px;font-size:13px}
 .fcaja{border:1px solid var(--line2);border-radius:20px;background:linear-gradient(180deg,var(--card2),var(--card));padding:clamp(18px,2.6vw,30px);display:grid;gap:16px;box-shadow:0 30px 80px -50px rgba(225,6,0,.9)}
 .fcaja label,.fcaja legend{display:block;font-size:14px;font-weight:700;color:var(--ink);margin-bottom:6px;padding:0}
 .fcaja label small,.fcaja legend small{font-weight:500;color:var(--mute)}
@@ -451,7 +459,7 @@ html.gr-on #chispas{z-index:61}
 .fnota{color:var(--mute);font-size:13px;line-height:1.5}
 .fok{border:1px solid rgba(61,220,132,.45);background:rgba(61,220,132,.08);border-radius:12px;padding:12px 14px;color:#CFF7DF;font-size:15px}
 .fok a{color:#fff}
-@media(max-width:900px){.pide{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.pide{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"txt" "form" "ya";row-gap:24px}.pide .yatengo{margin-top:0;border-top:0;padding-top:0;text-align:center}}
 @media(max-width:480px){.f2{grid-template-columns:minmax(0,1fr)}.opc label{font-size:13px}}
 @media(max-width:1000px){.clip.r{font-size:0}.ruta{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:32px}.ruta::before,.mecha{display:none}.motores{grid-template-columns:repeat(3,minmax(0,1fr))}.cajas{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.motores{grid-template-columns:minmax(0,1fr);gap:10px}.motor{min-height:104px}}
@@ -735,8 +743,9 @@ html.gr-on #chispas{z-index:61}
 </section>
 
 <section class="band" id="pide">
+  <canvas id="fuego2" aria-hidden="true"></canvas>
   <div class="wrap pide">
-    <div class="r">
+    <div class="r pide-txt">
       <h2>Pide tu <span class="llamas">licencia</span></h2>
       <p class="lead">Cuéntanos qué haces y te escribimos con el plan que te encaja y cómo empezar. Te contesta una persona.</p>
       <ol class="como">
@@ -745,6 +754,7 @@ html.gr-on #chispas{z-index:61}
         <li><div><b>Recibes tu clave</b>La activas dentro del programa y sigues la guía.</div></li>
       </ol>
     </div>
+    <p class="yatengo r" id="descargar"><b>¿Ya tienes tu clave?</b> <a href="https://github.com/ivanduartelopez-debug/REOR-actualizaciones/releases/latest/download/REOR_Setup.exe" target="_blank" rel="noopener nofollow" data-descarga>Descarga REOR para Windows</a><small>Windows 10 u 11 de 64 bits · algo más de 400 MB</small></p>
     <form class="fcaja r" id="f-pide" style="--d:.1s" novalidate aria-label="Pedir información de REOR">
       <div>
         <label for="f-nombre">Tu nombre</label>
@@ -788,23 +798,6 @@ html.gr-on #chispas{z-index:61}
     </form>
   </div>
 </section>
-
-<section class="band" id="descargar">
-  <canvas id="fuego2" aria-hidden="true"></canvas>
-  <div class="wrap final">
-    <div class="r">
-      <h2>¿Ya tienes tu clave? <span class="llamas">Descárgalo</span></h2>
-      <ol class="pasos3">
-        <li><div><b>Descarga e instala REOR</b>Un clic y se baja el instalador, algo más de 400 MB, para Windows 10 u 11 de 64 bits. Si Windows avisa al abrirlo, pulsa «Más información» y «Ejecutar de todas formas».</div></li>
-        <li><div><b>Activa tu licencia</b>Con la clave que te damos al contratar, dentro del programa, en dos minutos.</div></li>
-        <li><div><b>Sigue la guía</b>Pon tus claves y empieza con una locución de 3 a 5 minutos.</div></li>
-      </ol>
-      <div class="ctas"><a class="btn p late" href="https://github.com/ivanduartelopez-debug/REOR-actualizaciones/releases/latest/download/REOR_Setup.exe" target="_blank" rel="noopener nofollow" data-descarga>Descargar para Windows</a><a class="btn" href="#pide">Todavía no la tengo</a></div>
-    </div>
-    <img class="r" style="--d:.12s" src="img/portada.jpg" alt="Pantalla de inicio de REOR PRO" loading="lazy" width="1280" height="720">
-  </div>
-</section>
-
 <div class="gracias" id="gracias" role="dialog" aria-modal="true" aria-labelledby="gr-t" aria-describedby="gr-lead" hidden>
   <canvas id="fuego3" aria-hidden="true"></canvas>
   <div class="gr-flash" aria-hidden="true"></div>
