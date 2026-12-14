@@ -1,0 +1,2010 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050304">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="img/icono.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="REOR PRO · Crea más. Gasta menos.">
+<meta property="og:description" content="Convierte tu locución en un documental montado en CapCut, escena a escena, con material real y el coste a la vista antes de gastar.">
+<meta property="og:url" content="https://ivanduartelopez-debug.github.io/REOR-actualizaciones/">
+<meta property="og:image" content="https://ivanduartelopez-debug.github.io/REOR-actualizaciones/img/portada.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<title>REOR PRO</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="REOR convierte tu locución en un documental montado en CapCut, escena a escena, con material real y el coste a la vista antes de gastar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<script>
+try {
+  var vista = false, mov = null; try { vista = sessionStorage.getItem('reor_entrada') === '1'; } catch (e) {}
+  try { mov = localStorage.getItem('reor_web_mov'); } catch (e) {}
+  var quieta = mov === 'no' || (mov !== 'si' && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (quieta) document.documentElement.classList.add('quieto');
+  if (!vista && !location.hash && 'IntersectionObserver' in window && !quieta) document.documentElement.classList.add('entrada');
+} catch (e) {}
+</script>
+<style>
+/* VOICE occasion: la portada de un producto, con la voz del propio programa
+   IDEA la línea de tiempo de CapCut que REOR monta sola, saliendo del fuego, con el gasto corriendo al lado
+   PICTURE cabecera en llamas (WebGL) a pantalla completa; la línea de tiempo en cristal encima del fuego
+   COLOUR negro brasa #050304, tinta #FFF4EE, rojo REOR #E10600, ascua #FF6A1A, oro #FFB547; IA en azul como en el programa
+   TYPE Archivo Black (la marca) + Inter; cifras en Space Grotesk
+   MOTION fuego, chispas que suben con el scroll, mecha de los 8 pasos, rejilla que prende, cono de luz en planes */
+:root{color-scheme:dark;--bg:#050304;--bg2:#0b0606;--card:#110909;--card2:#170c0b;--line:rgba(255,110,70,.17);--line2:rgba(255,110,70,.32);--ink:#FFF4EE;--mute:#C7B2AA;--red:#E10600;--red2:#FF2A14;--ember:#FF6A1A;--gold:#FFB547;--vid:#E8240F;--img:#FF8A3D;--ia:#6F8DFF;--yt:#FFD15C;--ok:#3DDC84}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+#chispas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15;mix-blend-mode:screen}
+.band{padding-block:clamp(56px,7.5vw,116px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));position:relative}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Archivo Black",Inter,sans-serif;font-weight:400;letter-spacing:-.02em;line-height:1.04;margin:0}
+h1{font-size:clamp(35px,6.1vw,92px);letter-spacing:-.015em}
+h1 .llamas{white-space:nowrap}
+h2{font-size:clamp(32px,4.5vw,58px);max-width:18ch}
+h3{font:700 18px/1.3 Inter,sans-serif;margin:0}
+p{margin:0}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--mute);max-width:52ch;margin-top:18px}
+.num{font-family:"Space Grotesk",Inter,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* texto en llamas: caliente abajo, rojo arriba, con brillo que chisporrotea */
+.llamas{background:linear-gradient(0deg,#FFE3A1 0%,#FFB547 18%,#FF6A1A 45%,#FF2A14 72%,#C80600 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 18px rgba(255,70,10,.5)) drop-shadow(0 0 46px rgba(225,6,0,.35));animation:chisporrotea 3.2s ease-in-out infinite}
+@keyframes chisporrotea{0%,100%{filter:drop-shadow(0 0 18px rgba(255,70,10,.5)) drop-shadow(0 0 46px rgba(225,6,0,.35))}38%{filter:drop-shadow(0 0 24px rgba(255,110,30,.68)) drop-shadow(0 0 64px rgba(225,6,0,.5))}55%{filter:drop-shadow(0 0 15px rgba(255,70,10,.42)) drop-shadow(0 0 40px rgba(225,6,0,.3))}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font:700 16px/1 Inter,sans-serif;text-decoration:none;border:1px solid var(--line2);color:var(--ink);background:rgba(255,255,255,.04);cursor:pointer;transition:background .2s,border-color .2s,transform .15s,box-shadow .3s;position:relative;overflow:hidden}
+.btn:hover{border-color:var(--ember);background:rgba(255,106,26,.1)}
+.btn:active{transform:translateY(1px)}
+.btn.p{background:linear-gradient(180deg,#FF2A14,#C40500);border-color:#FF4A2A;box-shadow:0 10px 30px -10px rgba(225,6,0,.95)}
+.btn.p:hover{background:linear-gradient(180deg,#FF3D26,#D80600);box-shadow:0 0 0 4px rgba(255,42,20,.16),0 14px 44px -8px rgba(255,40,10,1)}
+.btn.p::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,236,200,.38),transparent);transform:skewX(-18deg);transition:left .7s}
+.btn.p:hover::after{left:130%}
+.btn.late{animation:late 2.6s ease-in-out infinite}
+@keyframes late{50%{box-shadow:0 0 0 7px rgba(255,42,20,.13),0 16px 48px -8px rgba(255,40,10,1)}}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+/* barra de arriba */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(5,3,4,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.logo img{width:30px;height:30px;filter:drop-shadow(0 0 10px rgba(255,40,10,.55))}
+.logo b{font:400 22px/1 "Archivo Black",sans-serif;letter-spacing:-.01em}
+.logo i{font:800 11px/1 Inter,sans-serif;font-style:normal;color:#fff;background:var(--red);border-radius:5px;padding:4px 6px}
+.nav nav{display:flex;gap:22px}
+.nav nav a{text-decoration:none;color:var(--mute);font-weight:600;font-size:15px}
+.nav nav a:hover{color:var(--ink)}
+.nav .btn{min-height:40px;padding:0 16px;font-size:15px}
+/* la cabecera arde: línea de lava que avanza con la lectura, logo que chisporrotea */
+.nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none;background:linear-gradient(90deg,#9E0E00,#FF2A14 25%,#FFB547 50%,#FF6A1A 75%,#FF2A14);background-size:200% 100%;transform-origin:0 50%;transform:scaleX(var(--prog,0));box-shadow:0 0 10px rgba(255,90,20,.9),0 0 26px rgba(225,6,0,.6);animation:lava 3.5s linear infinite}
+@keyframes lava{to{background-position:-200% 0}}
+.nav::before{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:30%;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,#FFE3A1,#FF6A1A,transparent);box-shadow:0 0 18px #FF6A1A}
+.logo img{animation:chisporrotea 3.2s ease-in-out infinite}
+.logo b{transition:text-shadow .4s}
+.logo:hover b{text-shadow:0 0 18px rgba(255,90,20,.8)}
+/* entrada: el fuego sube, REOR prende y vuela a su sitio (una vez por visita; un clic o una tecla la saltan) */
+.marca-grande{display:none}
+html.entrada .marca-grande{display:block;position:fixed;left:50%;top:47%;z-index:25;pointer-events:none;transform:translate(-50%,-50%);font:400 clamp(80px,27vw,330px)/1 "Archivo Black",Inter,sans-serif;letter-spacing:-.03em;white-space:nowrap;filter:drop-shadow(0 0 30px rgba(0,0,0,.85)) drop-shadow(0 0 60px rgba(255,60,10,.55))}
+.marca-grande span{display:block;padding:.12em .04em;background:linear-gradient(0deg,#FF6A1A 0%,#FFB547 30%,#FFF1D6 62%,#FFFFFF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-mask-image:linear-gradient(to top,#000 42%,transparent 58%);mask-image:linear-gradient(to top,#000 42%,transparent 58%);-webkit-mask-size:100% 260%;mask-size:100% 260%;-webkit-mask-position:0 0;mask-position:0 0}
+html.e-prende .marca-grande span{transition:-webkit-mask-position 1.05s cubic-bezier(.3,.6,.25,1),mask-position 1.05s cubic-bezier(.3,.6,.25,1);-webkit-mask-position:0 100%;mask-position:0 100%}
+html.e-vuela .marca-grande{transition:transform .8s cubic-bezier(.75,0,.2,1),opacity .35s ease .55s,filter .6s;opacity:0;filter:none}
+html.entrada .nav{opacity:0}
+html.e-nav .nav{opacity:1;transition:opacity .55s ease}
+html.e-nav .nav::before{animation:barrido 1.1s cubic-bezier(.4,0,.2,1) .1s}
+@keyframes barrido{0%{opacity:1;transform:translateX(-100%)}80%{opacity:1}100%{opacity:0;transform:translateX(340%)}}
+html.entrada:not(.e-logo) .logo b{opacity:0}
+html.entrada .logo b{transition:opacity .3s}
+html.entrada .hero .top > div > *,html.entrada .hero .fig1,html.entrada .demo .tl{opacity:0;transform:translateY(34px);filter:blur(8px);transition:opacity .85s cubic-bezier(.2,.7,.2,1) var(--e,0s),transform .95s cubic-bezier(.2,.7,.2,1) var(--e,0s),filter .85s ease var(--e,0s);animation:salva .01s 6s forwards}
+html.entrada.e-texto .hero .top > div > *,html.entrada.e-texto .hero .fig1,html.entrada.e-texto .demo .tl{opacity:1;transform:none;filter:none}
+@keyframes salva{to{opacity:1;transform:none;filter:none}}
+.saltar{display:none}
+html.entrada .saltar{display:block;position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:26;background:rgba(10,4,4,.7);border:1px solid var(--line2);color:var(--mute);font:600 13px/1 Inter,sans-serif;padding:10px 14px;border-radius:999px;cursor:pointer}
+html.e-texto .saltar{opacity:0;transition:opacity .3s}
+/* cabecera en llamas */
+.hero{min-height:calc(100svh - 64px);padding-top:clamp(40px,8vh,100px);padding-bottom:clamp(190px,32vh,320px);overflow:hidden;isolation:isolate;background:radial-gradient(90% 70% at 78% 8%,rgba(225,6,0,.16),transparent 60%),var(--bg)}
+#fuego{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(58% 52% at 22% 26%,rgba(5,3,4,.8),rgba(5,3,4,0) 72%)}
+.hero .wrap{position:relative}
+.top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(24px,4vw,64px);align-items:end}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.figs{display:grid;gap:12px}
+.fig1{border-left:3px solid var(--red);padding:10px 16px;background:rgba(8,4,4,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:0 12px 12px 0}
+.fig1 .num{font-size:clamp(28px,3vw,38px);font-weight:700;line-height:1.1}
+.fig1 p{color:var(--mute);font-size:15px}
+/* la línea de tiempo sale del fuego */
+.demo{padding-top:0;margin-top:clamp(-210px,-22vh,-110px);z-index:2;padding-bottom:clamp(56px,7vw,100px)}
+.tl{border:1px solid rgba(255,150,90,.38);border-radius:18px;background:linear-gradient(180deg,rgba(20,9,7,.66),rgba(8,4,4,.9) 70%);backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);padding:16px;box-shadow:0 -18px 70px -24px rgba(255,90,20,.7),0 50px 100px -50px rgba(0,0,0,.95)}
+.tl-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 20px;flex-wrap:wrap;margin-bottom:12px}
+.tl-fase{font-weight:700;font-size:15px}
+.tl-fase span{display:block;color:var(--mute);font-weight:500;font-size:14px}
+.tl-coste{text-align:right}
+.tl-coste .num{font-size:clamp(26px,3vw,36px);font-weight:700;color:var(--gold);line-height:1;text-shadow:0 0 22px rgba(255,150,40,.45)}
+.tl-coste span{display:block;color:var(--mute);font-size:14px}
+.tracks{display:grid;grid-template-columns:70px minmax(0,1fr);grid-template-rows:62px 36px 36px 36px;row-gap:7px;position:relative}
+.tname{font-size:13px;color:var(--mute);align-self:center;font-weight:600}
+.track{position:relative;border-radius:7px;background:rgba(255,255,255,.04);overflow:hidden}
+.clip{position:absolute;top:3px;bottom:3px;border-radius:5px;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(0,0,0,.28)),var(--c);opacity:.13;transition:opacity .3s}
+.clip.on{opacity:1}
+.clip.r{background:var(--card2);border:1px solid var(--line2);font-size:12px;font-weight:600;color:var(--ink);display:flex;align-items:center;padding:0 6px;overflow:hidden;white-space:nowrap}
+.clip.m{background:linear-gradient(90deg,rgba(255,181,71,.15),rgba(255,181,71,.55) 6%,rgba(255,181,71,.55) 94%,rgba(255,181,71,.12));font-size:12px;font-weight:700;color:#1a0d02;display:flex;align-items:center;padding-left:10px}
+.track svg{position:absolute;inset:0;width:100%;height:100%}
+.lane{position:absolute;top:0;bottom:0;left:70px;right:0;pointer-events:none}
+.ph{position:absolute;top:-6px;bottom:-6px;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 14px 4px rgba(255,106,26,.9),0 0 40px 8px rgba(255,60,10,.45);border-radius:2px}
+.ruler{display:flex;justify-content:space-between;margin:8px 0 0 70px;font-size:13px;color:var(--mute)}
+.leyenda{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:14px;color:var(--mute)}
+.leyenda i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:7px;vertical-align:-1px}
+/* secciones */
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.sec-h .lead{margin-top:0}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+/* los 8 pasos: una mecha que arde de punta a punta */
+.ruta{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));position:relative;gap:0}
+.ruta::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:rgba(255,106,26,.2)}
+.mecha{position:absolute;left:0;top:9px;height:2px;width:100%;background:linear-gradient(90deg,var(--red),var(--ember),var(--gold));box-shadow:0 0 12px rgba(255,106,26,.8)}
+.mecha::after{content:"";position:absolute;right:-8px;top:-7px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,#fff 0 16%,#FFD27A 32%,rgba(255,106,26,.6) 56%,transparent 72%);box-shadow:0 0 18px 6px rgba(255,140,40,.7);opacity:0}
+.js .mecha{width:0}
+.js .ruta.arde .mecha{animation:mecha 3.6s linear forwards}
+.js .ruta.arde .mecha::after{animation:chispa 3.6s linear forwards}
+@keyframes mecha{to{width:100%}}
+@keyframes chispa{0%,95%{opacity:1}100%{opacity:0}}
+.paso{padding:0 14px 0 0;position:relative}
+.paso .dot{width:20px;height:20px;border-radius:50%;background:var(--gold);border:3px solid var(--ember);margin-bottom:16px;position:relative;box-shadow:0 0 0 4px rgba(255,106,26,.16),0 0 16px 3px rgba(255,106,26,.6);transition:background .35s,box-shadow .35s}
+.js .paso .dot{background:var(--bg);box-shadow:none}
+.js .paso.on .dot{background:var(--gold);box-shadow:0 0 0 4px rgba(255,106,26,.16),0 0 16px 3px rgba(255,106,26,.6)}
+.paso h3{font-size:17px}
+.paso p{color:var(--mute);font-size:15px;margin-top:6px}
+.despues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(36px,5vw,56px)}
+.card,.caja{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:22px;position:relative}
+.card::after,.caja::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(360px circle at var(--x,-500px) var(--y,-500px),rgba(255,106,26,.14),transparent 60%);pointer-events:none}
+.card p,.caja p{color:var(--mute);margin-top:8px;font-size:15px}
+.card .k,.caja .k{font-size:13px;font-weight:700;color:var(--ember);margin-bottom:8px;letter-spacing:.02em}
+.extras{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip{border:1px solid var(--line2);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;color:var(--ink);background:rgba(255,255,255,.02)}
+/* motores */
+.motores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.motor{position:relative;min-height:150px;border-radius:18px;border:1px solid var(--line2);background:linear-gradient(180deg,var(--card2),var(--card));color:var(--ink);text-align:left;padding:18px 20px;cursor:pointer;overflow:hidden;font:inherit;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;transition:border-color .35s,transform .35s,box-shadow .35s}
+.motor .mn{font:400 clamp(24px,2.5vw,32px)/1 "Archivo Black",sans-serif;letter-spacing:-.01em;position:relative;z-index:1;transition:color .35s}
+.motor .mp{color:var(--mute);font-size:14px;font-weight:600;position:relative;z-index:1}
+.motor .est{position:absolute;top:16px;left:20px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#FFE0C2;z-index:1}
+.motor::before{content:"";position:absolute;left:-10%;right:-10%;bottom:-30%;height:100%;background:radial-gradient(60% 58% at 50% 88%,rgba(255,200,110,.8),rgba(255,106,26,.55) 32%,rgba(225,6,0,.3) 58%,transparent 76%);opacity:0;transition:opacity .5s;filter:blur(8px);transform-origin:50% 100%}
+.motor[aria-pressed=true]{border-color:#FF6A1A;box-shadow:inset 0 0 0 1px #FF6A1A,0 20px 54px -18px rgba(255,80,20,.85);transform:translateY(-4px)}
+.motor[aria-pressed=true]::before{opacity:1;animation:aviva 1.4s ease-in-out infinite alternate}
+.motor[aria-pressed=false] .mn{color:#B9A59D}
+.motor:hover{border-color:var(--ember)}
+@keyframes aviva{from{transform:scaleY(.88)}to{transform:scaleY(1.08)}}
+.motor-dice{margin-top:18px;font-size:17px;color:var(--mute);min-height:3.2em;max-width:70ch}
+.motor-dice b{color:var(--ink)}
+.cajas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(24px,3.5vw,40px)}
+.caja h3{font-size:17px}
+.nota{color:var(--mute);font-size:14px;margin-top:8px}
+/* capturas */
+.carril{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;scrollbar-width:thin}
+.carril figure{margin:0;flex:0 0 min(900px,88%);scroll-snap-align:start}
+.carril img{border-radius:14px;border:1px solid rgba(255,140,80,.35);width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--card);box-shadow:0 30px 80px -40px rgba(225,6,0,.75)}
+.carril figcaption{margin-top:12px;color:var(--mute);font-size:15px}
+.carril figcaption b{color:var(--ink)}
+.flechas{display:flex;gap:10px}
+.flechas .btn{width:48px;padding:0}
+/* material */
+.mat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.rejilla{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;max-width:520px}
+.rejilla i{aspect-ratio:1;border-radius:4px;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(0,0,0,.25)),var(--c)}
+.js .rejilla i{opacity:.08;transform:scale(.55);transition:opacity .45s ease var(--d,0s),transform .5s cubic-bezier(.3,1.6,.5,1) var(--d,0s)}
+.js .rejilla.arde i{opacity:1;transform:none;animation:prende .8s ease-out var(--d,0s) both}
+@keyframes prende{0%{filter:brightness(2.6) saturate(1.4)}100%{filter:none}}
+.cuenta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin-top:20px;max-width:520px}
+.cuenta>div{border-top:2px solid var(--c);padding-top:8px}
+.cuenta .num{font-size:28px;font-weight:700}
+.cuenta p{color:var(--mute);font-size:14px}
+.lista{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.lista li{padding-left:28px;position:relative;color:var(--mute)}
+.lista li b{color:var(--ink)}
+.lista li::before{content:"";position:absolute;left:0;top:7px;width:12px;height:12px;border-radius:3px;background:var(--red);box-shadow:0 0 10px rgba(225,6,0,.7)}
+.fuentes{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.fuentes span{font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(232,36,15,.14);color:#FFD9CF}
+/* calculadora */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.panel{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line2);border-radius:18px;padding:clamp(18px,2.4vw,30px)}
+.ctl{margin-bottom:24px}
+.ctl label,.ctl .lb{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin-bottom:10px}
+.ctl label .num{color:var(--gold);font-size:20px}
+input[type=range]{width:100%;appearance:none;-webkit-appearance:none;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--red) 0,var(--ember) var(--p,50%),rgba(255,255,255,.1) var(--p,50%));outline-offset:6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid var(--ember);box-shadow:0 0 16px rgba(255,106,26,.9);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--ember);cursor:pointer}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:5px}
+.seg.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg button{min-height:44px;border:0;border-radius:8px;background:transparent;color:var(--mute);font:600 14px/1.2 Inter,sans-serif;cursor:pointer;padding:6px 8px;transition:background .25s,color .25s,box-shadow .25s}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff;box-shadow:0 6px 20px -8px rgba(255,40,10,.9)}
+.seg button:hover{color:var(--ink)}
+.res-top .num{font-size:clamp(46px,6.2vw,76px);font-weight:700;line-height:1.05;display:inline-block}
+.res-top p{color:var(--mute);margin-top:6px}
+.barra{display:flex;height:16px;border-radius:99px;overflow:hidden;margin:24px 0 8px;background:rgba(255,255,255,.06)}
+.barra i{height:100%;transition:width .4s}
+.filas{margin-top:18px;border-top:1px solid var(--line)}
+.filas div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.filas div span:first-child{color:var(--mute)}
+.filas .tot{font-weight:700;font-size:17px}
+.filas .tot span:first-child{color:var(--ink)}
+.escala{margin-top:18px;display:grid;gap:8px}
+.escala h4{font:600 14px/1.3 Inter,sans-serif;color:var(--mute);margin:0 0 2px}
+.esc{display:grid;grid-template-columns:82px minmax(0,1fr) 66px;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.esc .b{height:10px;border-radius:99px;background:rgba(255,255,255,.06);position:relative}
+.esc .b i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#7a1408,var(--red));transition:width .4s}
+.esc .num{text-align:right;color:var(--ink)}
+.esc.yo{color:var(--ink);font-weight:700}
+.esc.yo .b i{background:linear-gradient(90deg,var(--ember),var(--gold));box-shadow:0 0 12px rgba(255,140,40,.7)}
+.pruebas{margin-top:clamp(36px,5vw,56px)}
+.pruebas h3{margin-bottom:6px}
+.pr{display:grid;grid-template-columns:minmax(0,1.6fr) 70px 90px 70px minmax(0,1.2fr);gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.pr.h{color:var(--mute);font-size:13px;font-weight:600;padding-bottom:8px}
+.pr .num{text-align:right}
+.pr .bw{display:flex;align-items:center;gap:10px}
+.pr .b{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.06);position:relative}
+.pr .b i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--ember));box-shadow:0 0 10px rgba(255,90,20,.6)}
+.pr .bw em{font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap;width:86px;text-align:right}
+/* planes, bajo un cono de luz */
+#planes{padding-top:clamp(120px,13vw,180px);overflow:hidden}
+.lampara{position:absolute;top:0;left:50%;width:min(1240px,100%);height:clamp(420px,46vw,620px);transform:translateX(-50%);pointer-events:none}
+.lampara .cono{position:absolute;top:0;width:50%;height:100%;-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 45%,transparent 92%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 45%,transparent 92%)}
+.lampara .izq{right:50%;transform-origin:100% 0;background:conic-gradient(from 180deg at 100% 0%,rgba(255,120,36,.7),rgba(225,6,0,.3) 26deg,transparent 46deg)}
+.lampara .der{left:50%;transform-origin:0 0;background:conic-gradient(from 134deg at 0% 0%,transparent 0deg,rgba(225,6,0,.3) 20deg,rgba(255,120,36,.7) 46deg,transparent 46.5deg)}
+.lampara .linea{position:absolute;top:0;left:50%;height:2px;width:62%;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#FFB547 18%,#FFF3DC 50%,#FFB547 82%,transparent);box-shadow:0 0 18px 4px rgba(255,140,40,.75),0 0 70px 18px rgba(255,80,20,.38)}
+.lampara .halo{position:absolute;top:-110px;left:50%;width:62%;height:220px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,106,26,.6),transparent);filter:blur(26px)}
+.js .lampara .cono{opacity:.25;transform:scaleX(.4);transition:transform 1.6s cubic-bezier(.2,.7,.2,1),opacity 1.6s}
+.js .lampara .izq{transform-origin:100% 0}
+.js .lampara .linea,.js .lampara .halo{width:18%;opacity:.5;transition:width 1.6s cubic-bezier(.2,.7,.2,1),opacity 1.6s}
+.js .lampara.on .cono{opacity:1;transform:none}
+.js .lampara.on .linea,.js .lampara.on .halo{width:62%;opacity:1}
+#planes .wrap{position:relative;z-index:1}
+#planes .sec-h{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+#planes .sec-h h2{max-width:20ch}
+#planes .sec-h .lead{max-width:56ch}
+.periodo{display:grid;width:min(440px,100%);margin:0 auto 30px}
+.planes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:980px;margin:0 auto}
+.plan{position:relative;border-radius:20px;padding:clamp(22px,3vw,34px);background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line2);display:flex;flex-direction:column}
+@property --a{syntax:'<angle>';inherits:false;initial-value:200deg}
+.plan.dest{border:2px solid transparent;background:linear-gradient(180deg,#1f0d0a,#120807) padding-box,conic-gradient(from var(--a),#E10600,#FF6A1A,#FFB547,#FFF1D6 18%,#FFB547 24%,#E10600 40%,#3a0d08 58%,#E10600) border-box;box-shadow:0 40px 100px -40px rgba(225,6,0,.75),0 0 60px -20px rgba(255,106,26,.5);animation:gira 7s linear infinite}
+@keyframes gira{to{--a:560deg}}
+.plan .quien{color:var(--mute);margin-top:6px;font-size:15px}
+.precio{margin:22px 0 4px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.precio .num{font-size:clamp(50px,5.8vw,72px);font-weight:700;line-height:1;color:var(--ink)}
+.plan.dest .precio .num{text-shadow:0 0 30px rgba(255,90,20,.5)}
+.precio span:not(.num){color:var(--mute);font-weight:600}
+.equiv{color:var(--gold);font-size:14px;font-weight:600;min-height:22px}
+.plan ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:11px;flex:1;align-content:start}
+.plan li{padding-left:28px;position:relative}
+.plan li::before{content:"";position:absolute;left:2px;top:5px;width:12px;height:7px;border-left:2.5px solid var(--ember);border-bottom:2.5px solid var(--ember);transform:rotate(-45deg)}
+.apis{margin:26px auto 0;color:var(--mute);max-width:70ch;text-align:center}
+/* borde que se enciende al acercar el ratón: «Glowing Effect» (Aceternity, 21st.dev) sin React */
+.ge{position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;--start:0;--active:0;--spread:40;--bw:3px}
+.ge::after{content:"";position:absolute;inset:calc(-1*var(--bw));border-radius:inherit;border:var(--bw) solid transparent;background:radial-gradient(circle,#FF2A14 10%,#FF2A1400 20%),radial-gradient(circle at 40% 40%,#FFB547 5%,#FFB54700 15%),radial-gradient(circle at 60% 60%,#FF6A1A 10%,#FF6A1A00 20%),repeating-conic-gradient(from 236.84deg at 50% 50%,#E10600 0%,#FF6A1A 5%,#FFB547 10%,#FF2A14 15%,#E10600 20%);background-attachment:fixed;opacity:var(--active);transition:opacity .3s;-webkit-mask-clip:padding-box,border-box;mask-clip:padding-box,border-box;-webkit-mask-composite:source-in;mask-composite:intersect;-webkit-mask-image:linear-gradient(#0000,#0000),conic-gradient(from calc((var(--start) - var(--spread))*1deg),#0000 0deg,#fff,#0000 calc(var(--spread)*2deg));mask-image:linear-gradient(#0000,#0000),conic-gradient(from calc((var(--start) - var(--spread))*1deg),#0000 0deg,#fff,#0000 calc(var(--spread)*2deg))}
+/* preguntas */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}
+.faq h3{font-size:17px}
+.faq p{color:var(--mute);margin-top:8px;font-size:15px}
+/* final, otra vez en llamas */
+#descargar{overflow:hidden;isolation:isolate;padding-bottom:clamp(200px,24vw,300px)}
+#fuego2{position:absolute;left:0;right:0;bottom:0;width:100%;height:78%;pointer-events:none;z-index:-1}
+#descargar::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 46% at 28% 30%,rgba(5,3,4,.75),transparent 70%)}
+.final{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.final img{border-radius:16px;border:1px solid rgba(255,140,80,.4);box-shadow:0 30px 90px -30px rgba(225,6,0,.8)}
+.pasos3{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px;counter-reset:p}
+.pasos3 li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;color:var(--mute)}
+.pasos3 li b{color:var(--ink);display:block}
+.pasos3 li::before{counter-increment:p;content:counter(p);width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font:700 15px/32px "Space Grotesk",sans-serif;text-align:center;box-shadow:0 0 16px rgba(225,6,0,.7)}
+footer{background:#0b0404;border-top:1px solid rgba(255,106,26,.4);box-shadow:0 -1px 34px rgba(255,80,20,.4);padding-block:28px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));color:var(--mute);font-size:14px;position:relative;z-index:1}
+footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+/* v1.0.332 · contacto de soporte: correo siempre; WhatsApp (pie y burbuja) solo cuando hay número en data-whatsapp */
+footer .contacto{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+footer .contacto a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,106,26,.6);min-height:32px;display:inline-flex;align-items:center}
+footer .contacto a:hover{text-decoration-color:var(--ember)}
+.wa-burbuja{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:20;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;background:#0f2a1a;border:1px solid #25D366;color:#E9FFF1;font:700 15px/1 Inter,sans-serif;text-decoration:none;box-shadow:0 10px 30px -10px rgba(37,211,102,.7)}
+.wa-burbuja:hover{background:#133a23}
+.wa-burbuja svg{width:20px;height:20px;flex:none}
+html.entrada .wa-burbuja{display:none}
+html.con-wa footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}  /* que la burbuja no tape el pie */
+/* ENUNCIADOS EN MAYÚSCULAS (las preguntas y los textos largos, no: en mayúsculas cuestan de leer) */
+h1,h2,.gr-k,.plan > h3,.fig1 .num{text-transform:uppercase}
+h1,h2{letter-spacing:-.005em;line-height:1.02}
+h2{max-width:22ch}
+.card .k,.caja .k{text-transform:uppercase;letter-spacing:.09em;font-size:12px}
+/* los titulares prenden palabra a palabra al llegar */
+.pal{display:inline-block}
+.js h2 .pal{opacity:0;transform:translateY(.42em) scale(.96);filter:blur(7px);transition:opacity .6s ease calc(var(--i)*75ms),transform .75s cubic-bezier(.2,.7,.2,1) calc(var(--i)*75ms),filter .6s ease calc(var(--i)*75ms)}
+.js h2.arde .pal{opacity:1;transform:none;filter:none;animation:brilla 1.5s ease-out calc(var(--i)*75ms) both}
+.pal .llamas,.llamas .pal{text-shadow:none}
+@keyframes brilla{0%{text-shadow:0 0 0 rgba(255,140,40,0)}22%{text-shadow:0 0 18px rgba(255,150,50,.95),0 0 44px rgba(225,6,0,.75)}100%{text-shadow:0 0 0 rgba(255,140,40,0)}}
+/* cinta con los lemas, cruzando la página */
+.cinta-caja{position:relative;z-index:3;overflow:hidden;padding-block:clamp(14px,2vw,26px);margin-top:clamp(-24px,-2vw,-6px)}
+.cinta{position:relative;transform:rotate(-2deg);margin:0 -4vw;background:linear-gradient(90deg,#8E0B00,#E10600 30%,#FF3A14 50%,#E10600 70%,#8E0B00);border-block:2px solid #FFB547;box-shadow:0 0 40px rgba(225,6,0,.55),0 14px 50px -20px rgba(255,90,20,.9)}
+.cinta-in{display:flex;width:max-content;animation:cinta 38s linear infinite}
+.cinta:hover .cinta-in{animation-play-state:paused}
+.cinta span{display:flex;align-items:center;gap:clamp(18px,2.4vw,34px);padding:12px clamp(9px,1.2vw,17px);font:400 clamp(18px,2.2vw,30px)/1 "Archivo Black",sans-serif;text-transform:uppercase;color:#fff;white-space:nowrap;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.cinta span::after{content:"";width:.42em;height:.42em;background:#FFE3A1;transform:rotate(45deg);box-shadow:0 0 12px #FFB547}
+@keyframes cinta{to{transform:translateX(-50%)}}
+/* botones de sonido y animaciones (cabecera) */
+.ctrl{display:flex;gap:6px}
+.ico{width:40px;height:40px;display:grid;place-items:center;border-radius:11px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--mute);cursor:pointer;transition:background .2s,color .2s,border-color .2s,box-shadow .3s;padding:0}
+.ico:hover{color:var(--ink);border-color:rgba(255,140,80,.6)}
+.ico[aria-pressed=true]{color:#fff;background:rgba(225,6,0,.22);border-color:#FF4A2A;box-shadow:0 0 16px rgba(255,60,10,.45)}
+.ico svg{width:20px;height:20px}
+.ico .si,.ico[aria-pressed=true] .no{display:none}
+.ico[aria-pressed=true] .si{display:block}
+.ico:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:430px){.logo i{display:none}.nav .wrap{gap:10px}.nav .btn{padding:0 12px}}
+/* animaciones apagadas con el botón: todo quieto, todo a la vista */
+html.quieto *,html.quieto *::before,html.quieto *::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
+html.quieto .cinta-in{animation:none!important}
+html.quieto #chispas{display:none}
+/* gracias por descargar: las llamas suben y arde internet */
+html.gr-on,html.gr-on body{overflow:hidden}
+html.gr-on #chispas{z-index:61}
+.gracias{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;background:#030102;padding:max(28px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(28px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));opacity:0;transition:opacity .4s ease}
+.gracias[hidden]{display:none}
+.gracias.abierta{opacity:1}
+#fuego3{position:fixed;left:0;right:0;bottom:0;width:100%;height:100%;pointer-events:none}
+.gr-flash{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(80% 62% at 50% 100%,rgba(255,150,50,.62),rgba(225,6,0,.22) 46%,transparent 76%)}
+.gracias.abierta .gr-flash{animation:fogonazo 2.6s .35s ease-out both}
+@keyframes fogonazo{0%{opacity:0}34%{opacity:1}100%{opacity:.32}}
+.gr-caja{position:relative;margin:auto;max-width:880px;width:100%;text-align:center;display:grid;justify-items:center;gap:16px}
+.gr-caja::before{content:"";position:absolute;inset:-12% -10%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(5,3,4,.86),rgba(5,3,4,.55) 60%,rgba(5,3,4,0))}
+.gr-icono{width:64px;height:64px;border-radius:16px;box-shadow:0 0 0 1px rgba(255,140,80,.4),0 0 40px rgba(255,60,10,.7)}
+.gr-k{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.gracias h2{font-size:clamp(48px,14.5vw,128px);line-height:1;max-width:none;letter-spacing:-.03em;padding-bottom:.08em}
+.gracias h2:focus{outline:none}
+.gracias h2 .llamas{display:inline-block;padding-bottom:.06em}
+.gr-lead{font-size:clamp(17px,1.6vw,21px);color:var(--ink);max-width:46ch}
+.gr-estado{font-weight:600;color:var(--mute);min-height:1.6em;max-width:62ch}
+.gr-estado i{display:inline-block;vertical-align:.08em;margin-right:10px;width:10px;height:10px;border-radius:50%;background:var(--ember);box-shadow:0 0 12px var(--ember);animation:brasa 1.1s ease-in-out infinite}
+.gr-estado.ya{color:var(--ink)}
+.gr-estado.ya i{background:var(--ok);box-shadow:0 0 12px var(--ok);animation:none}
+@keyframes brasa{50%{opacity:.35;transform:scale(.7)}}
+.gr-pasos{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;text-align:left;counter-reset:g}
+.gr-pasos li{background:rgba(17,9,9,.78);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 52px;position:relative;color:var(--mute);font-size:14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.gr-pasos li::before{counter-increment:g;content:counter(g);position:absolute;left:14px;top:14px;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font:700 13px/26px "Space Grotesk",sans-serif;text-align:center;box-shadow:0 0 14px rgba(225,6,0,.7)}
+.gr-pasos b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.gr-pie{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 20px;margin-top:6px;color:var(--ink);font-size:14px;background:rgba(8,3,3,.8);border:1px solid var(--line);border-radius:16px;padding:8px 8px 8px 18px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.gr-pie .btn{background:#120707}
+.gr-pie a{color:var(--gold);font-weight:700}
+.js .gr-a{opacity:0;transform:translateY(26px);filter:blur(8px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),filter .8s ease var(--d,0s)}
+.js .gracias h2.gr-a{transform:translateY(46px) scale(.9)}
+.js .gracias.abierta .gr-a{opacity:1;transform:none;filter:none}
+/* flecha hacia la lista de descargas del navegador (arriba a la derecha en Chrome, Edge y Firefox) */
+.gr-flecha{position:fixed;top:10px;right:clamp(48px,6vw,96px);z-index:2;display:none;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none;opacity:0;transition:opacity .5s}
+.gr-flecha svg{width:46px;height:62px;filter:drop-shadow(0 0 10px rgba(255,120,30,.9));animation:apunta 1.3s ease-in-out infinite}
+.gr-flecha span{background:var(--red);color:#fff;font:700 14px/1.3 Inter,sans-serif;padding:8px 12px;border-radius:10px;box-shadow:0 10px 30px -8px rgba(225,6,0,.9);max-width:240px;text-align:right}
+@keyframes apunta{50%{transform:translate(4px,-8px)}}
+.gracias.flecha .gr-flecha{display:flex}
+.gracias.flecha.abierta .gr-flecha.ve{opacity:1}
+@media(pointer:coarse),(max-width:760px){.gracias.flecha .gr-flecha{display:none}}
+@media(max-width:760px){.gr-pasos{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.gracias,.js .gr-a{transition:none}.gracias.abierta .gr-flash{animation:none;opacity:.32}.gr-estado i,.gr-flecha svg{animation:none}}
+/* aparecen al llegar */
+.js .r{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.js .r.visto{opacity:1;transform:none}
+.voz{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.chat{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line2);border-radius:18px;padding:18px;display:grid;gap:12px;box-shadow:0 30px 80px -40px rgba(225,6,0,.65)}
+.chat-top{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--mute);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.chat-top i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.msg{max-width:88%;padding:11px 14px;border-radius:14px;font-size:15px;line-height:1.45}
+.msg.yo{justify-self:end;background:rgba(225,6,0,.16);border:1px solid rgba(255,90,50,.35);border-bottom-right-radius:4px}
+.msg.ia{justify-self:start;background:rgba(255,255,255,.04);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg .de{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ember);margin-bottom:4px}
+.msg.ia .de{color:var(--gold)}
+.puntos{display:grid;gap:14px}
+.galeria{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px}
+.vid{margin:0}
+.vid .mi{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:var(--card);box-shadow:0 22px 50px -34px rgba(225,6,0,.8)}
+.vid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.vid:hover img{transform:scale(1.06)}
+.vid .dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.84);color:#fff;font-size:12px;font-weight:600;line-height:1;padding:4px 6px;border-radius:5px}
+.vid figcaption{margin-top:10px}
+.vid h3{font-size:15px;line-height:1.35}
+.vid p{font-size:13px;color:var(--mute);margin-top:3px}
+.mosaico{gap:14px}
+.mosaico .vid:first-child{grid-column:span 2;grid-row:span 2}
+.mosaico .vid:first-child .mi{aspect-ratio:auto;height:100%}
+.nota-mini{margin-top:12px;color:var(--mute);font-size:13px}
+@media(max-width:1000px){.mosaico .vid:first-child .mi{aspect-ratio:16/9;height:auto}}
+.distinto{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(28px,4vw,44px)}
+.distinto div{border-left:3px solid var(--red);padding:6px 0 6px 14px;color:var(--mute);font-size:15px}
+.distinto b{color:var(--ink);display:block;margin-bottom:2px}
+.aviso{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:14px;max-width:80ch}
+@media(max-width:1000px){.galeria,.distinto{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.voz{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.galeria{gap:16px 12px}.vid h3{font-size:13px}.vid p{font-size:12px}.vid .dur{font-size:11px;right:6px;bottom:6px}.distinto{grid-template-columns:minmax(0,1fr)}}
+/* Formulario de contacto (14-dic): no hay servidor. Al enviar se abre WhatsApp (o el correo) con el mensaje ya
+   escrito; el número y el correo salen del pie (#contacto), como la burbuja. La página no guarda nada. */
+.pide{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:start}
+.pide h2{margin-bottom:14px}
+.pide .como{display:grid;gap:14px;margin-top:26px;padding:0;list-style:none;counter-reset:c}
+.pide .como li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;color:var(--mute);font-size:16px}
+.pide .como li::before{content:counter(c);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);color:var(--gold);font:700 15px/1 "Space Grotesk",sans-serif}
+.pide .como b{display:block;color:var(--ink)}
+.fcaja{border:1px solid var(--line2);border-radius:20px;background:linear-gradient(180deg,var(--card2),var(--card));padding:clamp(18px,2.6vw,30px);display:grid;gap:16px;box-shadow:0 30px 80px -50px rgba(225,6,0,.9)}
+.fcaja label,.fcaja legend{display:block;font-size:14px;font-weight:700;color:var(--ink);margin-bottom:6px;padding:0}
+.fcaja label small,.fcaja legend small{font-weight:500;color:var(--mute)}
+.fcaja input[type=text],.fcaja select,.fcaja textarea{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line2);background:rgba(0,0,0,.35);color:var(--ink);font:500 16px/1.4 Inter,sans-serif;padding:11px 14px}
+.fcaja textarea{min-height:96px;resize:vertical}
+.fcaja select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-size:6px 6px;background-repeat:no-repeat;padding-right:38px}
+.fcaja select option{background:#170c0b;color:#FFF4EE}
+.fcaja ::placeholder{color:#8f7b74;opacity:1}
+.fcaja input:focus-visible,.fcaja select:focus-visible,.fcaja textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-color:var(--ember)}
+.fcaja [aria-invalid=true]{border-color:#FF6B6B}
+.fcaja fieldset{border:0;padding:0;margin:0;min-width:0}
+.opc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:5px}
+.opc label{margin:0;position:relative;display:grid;place-items:center;text-align:center;min-height:44px;border-radius:8px;color:var(--mute);font:600 14px/1.2 Inter,sans-serif;cursor:pointer;padding:6px 6px;transition:background .25s,color .25s}
+.opc input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.opc label:has(input:checked){background:var(--red);color:#fff;box-shadow:0 6px 20px -8px rgba(255,40,10,.9)}
+.opc label:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
+.f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.ferr{color:#FF9A9A;font-size:14px;margin-top:6px;min-height:0}
+.fbot{display:flex;flex-wrap:wrap;gap:10px}
+.fbot .btn{flex:1 1 220px;cursor:pointer}
+.fbot .wa{background:linear-gradient(180deg,#25D366,#128C4B);border-color:#3BE07C;color:#04220f;box-shadow:0 10px 30px -12px rgba(37,211,102,.9)}
+.fbot .wa:hover{background:linear-gradient(180deg,#3BE07C,#17A35A);border-color:#7BF0A8}
+.fbot .wa svg{width:20px;height:20px;flex:none}
+.fnota{color:var(--mute);font-size:13px;line-height:1.5}
+.fok{border:1px solid rgba(61,220,132,.45);background:rgba(61,220,132,.08);border-radius:12px;padding:12px 14px;color:#CFF7DF;font-size:15px}
+.fok a{color:#fff}
+@media(max-width:900px){.pide{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.f2{grid-template-columns:minmax(0,1fr)}.opc label{font-size:13px}}
+@media(max-width:1000px){.clip.r{font-size:0}.ruta{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:32px}.ruta::before,.mecha{display:none}.motores{grid-template-columns:repeat(3,minmax(0,1fr))}.cajas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.motores{grid-template-columns:minmax(0,1fr);gap:10px}.motor{min-height:104px}}
+@media(max-width:820px){.nav nav{display:none}.top,.sec-h,.mat,.calc,.final{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(3,minmax(0,1fr))}.despues{grid-template-columns:minmax(0,1fr)}.faq{grid-template-columns:minmax(0,1fr)}.hero::after{background:linear-gradient(180deg,rgba(5,3,4,.75) 0%,rgba(5,3,4,.35) 42%,rgba(5,3,4,0) 62%)}}
+@media(max-width:600px){.figs{grid-template-columns:minmax(0,1fr)}.ruta{grid-template-columns:minmax(0,1fr);row-gap:18px}.paso{display:grid;grid-template-columns:20px minmax(0,1fr);column-gap:14px}.paso .dot{grid-row:1/3;margin:1px 0 0}.paso p{margin-top:2px}.planes,.cajas{grid-template-columns:minmax(0,1fr)}.motor{min-height:118px;padding:14px 16px}.motor .est{top:12px;left:16px;font-size:11px}.tracks{grid-template-columns:50px minmax(0,1fr)}.ruler{margin-left:50px}.lane{left:50px}.tracks{grid-template-rows:48px 32px 32px 32px}.clip.r{font-size:0}.pr{grid-template-columns:minmax(0,1fr) 64px 64px;row-gap:6px}.pr .g,.pr.h .g{display:none}.pr .bw{grid-column:1/-1}.pr.h .bh{display:none}.tl{padding:12px}.hero{padding-bottom:clamp(170px,26vh,240px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.clip,.barra i{transition:none}.llamas,.btn.late,.plan.dest,.motor[aria-pressed=true]::before{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="chispas" aria-hidden="true"></canvas>
+<div class="marca-grande" id="marca-grande" aria-hidden="true"><span>REOR</span></div>
+<button class="saltar" id="saltar" type="button">Saltar intro</button>
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#inicio"><img src="img/icono.png" alt=""><b>REOR</b><i>PRO</i></a>
+  <nav><a href="#como">Cómo funciona</a><a href="#voz">Con tu voz</a><a href="#motores">Motores</a><a href="#costes">Costes</a><a href="#planes">Planes</a><a href="#preguntas">Preguntas</a></nav>
+  <div class="ctrl">
+    <button class="ico" id="b-sonido" type="button" aria-pressed="false" aria-label="Sonido y música" title="Sonido y música"><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m23 9-6 6M17 9l6 6"/></svg><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button>
+    <button class="ico" id="b-mov" type="button" aria-pressed="true" aria-label="Animaciones" title="Animaciones"><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 3 4 5 4 9a4 4 0 0 1-8 0c0-2 1-3 1-5 2 1 3 3 3 5"/><path d="M3 3l18 18"/></svg><svg class="si" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.8 3.4 4.9 5.6 4.9 10.3a4.9 4.9 0 0 1-9.8 0c0-2.4 1.1-3.9 1.7-5.6 1.6 1.2 2.6 2.9 2.6 5 1.9-1.6 1.6-6.4.6-9.7z"/></svg></button>
+  </div>
+  <a class="btn p" href="#planes">Ver planes</a>
+</div></header>
+
+<section class="band hero" id="inicio">
+  <canvas id="fuego" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Crea más.<br><span class="llamas">Gasta menos.</span></h1>
+        <p class="lead">REOR convierte tu locución en un documental montado y exportado a CapCut, escena a escena, con material real acorde con lo que cuentas. Y antes de generar te dice el presupuesto aproximado.</p>
+        <div class="ctas"><a class="btn p late" href="#planes">Ver planes</a><a class="btn" href="#costes">Calcula lo que te cuesta</a></div>
+      </div>
+      <div class="figs">
+        <div class="fig1"><div class="num">1,33 €</div><p>por documental de 20 minutos, con la licencia incluida (5 canales, un vídeo al día)</p></div>
+        <div class="fig1"><div class="num">4 a la vez</div><p>y hasta 10 en cola: lo dejas por la noche y por la mañana están hechos</p></div>
+        <div class="fig1"><div class="num">Sin plantilla fija</div><p>cada vídeo, con su propio material y su propio montaje</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band demo" id="demo" aria-label="Línea de tiempo de un proyecto de CapCut que REOR va montando">
+  <div class="wrap">
+    <div class="tl">
+      <div class="tl-top">
+        <div class="tl-fase" id="fase">Proyecto de CapCut listo<span>Documental de 20 min</span></div>
+        <div class="tl-coste"><div class="num" id="coste">1,00 €</div><span id="coste-txt">gastado en APIs</span></div>
+      </div>
+      <div class="tracks" id="tracks">
+        <div class="tname">Vídeo</div><div class="track v" id="t-v"></div>
+        <div class="tname">Rótulos</div><div class="track" id="t-r"></div>
+        <div class="tname">Voz</div><div class="track" id="t-a"><svg id="onda" aria-hidden="true"></svg></div>
+        <div class="tname">Música</div><div class="track" id="t-m"><div class="clip m on" style="left:0;width:100%">Música instrumental de fondo</div></div>
+        <div class="lane"><div class="ph" id="ph" style="left:100%"></div></div>
+      </div>
+      <div class="ruler" id="ruler"></div>
+      <div class="leyenda" id="leyenda"></div>
+    </div>
+  </div>
+</section>
+
+<div class="cinta-caja" aria-hidden="true"><div class="cinta"><div class="cinta-in"><span>4 vídeos a la vez</span><span>10 en cola</span><span>Exportado a CapCut</span><span>Presupuesto antes de generar</span><span>Pídeselo con tu voz</span><span>Sin plantilla fija</span><span>Material real primero</span><span>Tú eliges el motor</span><span>4 vídeos a la vez</span><span>10 en cola</span><span>Exportado a CapCut</span><span>Presupuesto antes de generar</span><span>Pídeselo con tu voz</span><span>Sin plantilla fija</span><span>Material real primero</span><span>Tú eliges el motor</span></div></div></div>
+
+<section class="band alt" id="como">
+  <div class="wrap">
+    <div class="sec-h r">
+      <h2>Ocho pasos, los mismos que ves en el programa</h2>
+      <p class="lead">Tú decides el tema, la voz y el estilo. REOR busca el material, lo revisa, monta cada escena y te deja el proyecto abierto en CapCut para el último retoque.</p>
+    </div>
+    <div class="ruta" id="ruta">
+      <div class="mecha" aria-hidden="true"></div>
+      <div class="paso"><div class="dot"></div><h3>Guion</h3><p>Pégalo, ábrelo desde un archivo o sube tu locución.</p></div>
+      <div class="paso"><div class="dot"></div><h3>Voz</h3><p>Tu propia voz o la voz IA que elijas.</p></div>
+      <div class="paso"><div class="dot"></div><h3>Formato</h3><p>Evergreen o Tendencia, intro y transiciones.</p></div>
+      <div class="paso"><div class="dot"></div><h3>Visual</h3><p>Material real primero. La IA solo tapa huecos, con tope.</p></div>
+      <div class="paso"><div class="dot"></div><h3>Rótulos</h3><p>Subtítulos, rótulos, mapas y tu kit de marca.</p></div>
+      <div class="paso"><div class="dot"></div><h3>Música</h3><p>Una pista instrumental hecha para tu vídeo.</p></div>
+      <div class="paso"><div class="dot"></div><h3>Revisar</h3><p>El presupuesto y los avisos, antes de gastar.</p></div>
+      <div class="paso"><div class="dot"></div><h3>Generar</h3><p>Hasta 4 a la vez y 10 en cola, mientras trabajas o duermes.</p></div>
+    </div>
+    <div class="despues">
+      <div class="card r"><div class="ge" aria-hidden="true"></div><div class="k">Terminados</div><h3>El proyecto listo en CapCut</h3><p>Con su resumen, el informe, lo que ha costado y el título, la descripción, los capítulos y las etiquetas para publicarlo.</p></div>
+      <div class="card r" style="--d:.12s"><div class="ge" aria-hidden="true"></div><div class="k">Revisor</div><h3>Escena a escena</h3><p>Cambia cualquier toma por otra foto, clip o tramo de YouTube y reencuádrala. Sale un proyecto revisado sin volver a generar.</p></div>
+      <div class="card r" style="--d:.24s"><div class="ge" aria-hidden="true"></div><div class="k">Miniaturas</div><h3>Lo que funciona en tu nicho</h3><p>Analiza las miniaturas ganadoras de los canales que le digas y crea las tuyas con esa fórmula.</p></div>
+    </div>
+    <div class="extras r"><span class="chip">Pídeselo a Claude o ChatGPT con tu voz</span><span class="chip">Cada vídeo, distinto</span><span class="chip">Aviso en Telegram al terminar</span><span class="chip">Se actualiza solo</span><span class="chip">Windows 10 y 11</span></div>
+  </div>
+</section>
+
+<section class="band" id="voz">
+  <div class="wrap">
+    <div class="sec-h r">
+      <h2>Pídeselo <span class="llamas">con tu voz</span></h2>
+      <p class="lead">REOR se conecta por MCP a Claude y a ChatGPT. Abres REOR y ya está: le dices a tu IA el vídeo que quieres, ella lo prepara en REOR, te dice el presupuesto y lo pone en marcha.</p>
+    </div>
+    <div class="voz">
+      <div class="chat r" role="img" aria-label="Ejemplo de conversación: pides un documental por voz, tu IA lo prepara en REOR, te da el presupuesto y deja cuatro vídeos en cola">
+        <div class="chat-top"><i></i>Tu IA, conectada a REOR</div>
+        <div class="msg yo r" style="--d:.15s"><span class="de"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2Z"/></svg> Tú, por voz</span>Hazme un documental de 20 minutos sobre el apagón con la locución que grabé esta mañana.</div>
+        <div class="msg ia r" style="--d:.55s"><span class="de">Tu IA</span>Preparado en REOR con la voz y el estilo de tu canal. Presupuesto aproximado: 1,02 €. ¿Lo lanzo?</div>
+        <div class="msg yo r" style="--d:.95s"><span class="de"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2Z"/></svg> Tú, por voz</span>Sí. Y deja en cola los de los otros tres canales para esta noche.</div>
+        <div class="msg ia r" style="--d:1.35s"><span class="de">Tu IA</span>Hecho: 4 vídeos en la cola. REOR te avisará por Telegram cuando estén listos.</div>
+      </div>
+      <div class="puntos">
+        <div class="caja r"><div class="ge" aria-hidden="true"></div><div class="k">Mientras duermes</div><h3>4 a la vez, 10 en cola</h3><p>Según la memoria de tu ordenador, REOR genera hasta 4 vídeos a la vez y deja hasta 10 en la cola. Lo dejas por la noche y por la mañana los tienes hechos.</p></div>
+        <div class="caja r" style="--d:.08s"><div class="ge" aria-hidden="true"></div><div class="k">Fuera de casa</div><h3>Tu ordenador trabaja por ti</h3><p>Déjalo encendido: entras desde el móvil con el acceso remoto, lanzas lo que quieras y REOR te avisa por Telegram al terminar.</p></div>
+        <div class="caja r" style="--d:.16s"><div class="ge" aria-hidden="true"></div><div class="k">Para publicar</div><h3>Listo para programar</h3><p>Cada vídeo sale con título, descripción, capítulos y etiquetas. Lo subes a YouTube y lo programas para el día que quieras.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="motores">
+  <div class="wrap">
+    <div class="sec-h r">
+      <h2>Tú eliges <span class="llamas">el motor</span></h2>
+      <p class="lead">REOR es una multiherramienta. El motor es la IA que mira cada frase de tu locución y elige la imagen que la acompaña: eliges uno de los tres, lo cambias cuando quieras y solo se usa ese.</p>
+    </div>
+    <div class="motores r" id="motores-sel" role="group" aria-label="Motor de IA">
+      <button type="button" class="motor" data-m="Gemini" aria-pressed="true"><span class="est">Motor elegido</span><span class="mn">Gemini</span><span class="mp">Google</span></button>
+      <button type="button" class="motor" data-m="OpenAI" aria-pressed="false"><span class="est"></span><span class="mn">OpenAI</span><span class="mp">OpenAI</span></button>
+      <button type="button" class="motor" data-m="Claude" aria-pressed="false"><span class="est"></span><span class="mn">Claude</span><span class="mp">Anthropic</span></button>
+    </div>
+    <p class="motor-dice" id="motor-dice" aria-live="polite">Con <b>Gemini</b> elegido, cada imagen la mira y la elige Gemini. OpenAI y Claude no reciben ninguna llamada para elegir imágenes.</p>
+    <div class="cajas">
+      <div class="caja r"><div class="ge" aria-hidden="true"></div><div class="k">Imagen y vídeo IA</div><h3>Solo donde hace falta</h3><p>Tapa los huecos donde no hay material real, con el tope que pongas. También crea las miniaturas.</p></div>
+      <div class="caja r" style="--d:.08s"><div class="ge" aria-hidden="true"></div><div class="k">Voz</div><h3>La tuya o una voz IA</h3><p>Con tu locución grabada no gastas nada. Si prefieres una voz IA, la eliges del catálogo y la escuchas antes.</p></div>
+      <div class="caja r" style="--d:.16s"><div class="ge" aria-hidden="true"></div><div class="k">Música</div><h3>Hecha para tu vídeo</h3><p>Una pista instrumental nueva para cada vídeo, del largo de tu locución.</p></div>
+      <div class="caja r"><div class="ge" aria-hidden="true"></div><div class="k">Búsqueda</div><h3>El material del tema</h3><p>Encuentra las fotos y los vídeos reales de lo que cuentas y analiza los canales de tu nicho para las miniaturas.</p></div>
+      <div class="caja r" style="--d:.08s"><div class="ge" aria-hidden="true"></div><div class="k">Bancos y archivos</div><h3>Material libre</h3><p>Bancos de vídeo y de fotos libres, museos, bibliotecas y archivos públicos de todo el mundo.</p></div>
+      <div class="caja r" style="--d:.16s"><div class="ge" aria-hidden="true"></div><div class="k">Control y avisos</div><h3>Desde donde estés</h3><p>Lánzalo desde Claude o ChatGPT, recibe el aviso en Telegram y entra desde el móvil con el acceso remoto.</p></div>
+    </div>
+    <p class="nota">Solo pones las claves de lo que vas a usar. La guía del programa te lleva clave a clave.</p>
+  </div>
+</section>
+
+<section class="band" id="dentro">
+  <div class="wrap">
+    <div class="sec-h r">
+      <h2>Así se ve por dentro</h2>
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap"><p class="lead" style="margin:0">Pantallas reales de la versión para clientes.</p><div class="flechas"><button class="btn" id="prev" aria-label="Anterior">←</button><button class="btn" id="next" aria-label="Siguiente">→</button></div></div>
+    </div>
+    <div class="carril r" id="carril" tabindex="0">
+      <figure><img src="img/pantalla_inicio.jpg" alt="Pantalla de inicio de REOR con la licencia PRO activa" loading="lazy" width="1440" height="810"><figcaption><b>Inicio.</b> Tu licencia, lo que se está generando y lo último terminado.</figcaption></figure>
+      <figure><img src="img/pantalla_guion.jpg" alt="Pantalla Guion de REOR" loading="lazy" width="1440" height="810"><figcaption><b>Guion.</b> Pega el texto o sube tu locución y REOR la transcribe.</figcaption></figure>
+      <figure><img src="img/pantalla_terminados.jpg" alt="Pantalla Terminados de REOR" loading="lazy" width="1440" height="810"><figcaption><b>Terminados.</b> Abres el proyecto en CapCut, ves el informe y creas la miniatura.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="ejemplos">
+  <div class="wrap">
+    <div class="sec-h r">
+      <h2>Cada vídeo, <span class="llamas">distinto</span></h2>
+      <p class="lead">Sin plantillas fijas. YouTube puede dejar de monetizar los canales con contenido repetitivo o hecho en serie, así que REOR monta cada vídeo con su propio material y su propio ritmo.</p>
+    </div>
+    <div class="galeria mosaico" aria-label="Miniaturas de ejemplo por temática">
+      <figure class="vid r"><div class="mi"><img src="img/mini_historia.jpg" alt="Miniatura de ejemplo: «Teotihuacán, la ciudad sin nombre», la Pirámide del Sol al amanecer" width="1088" height="608" loading="lazy" decoding="async"><span class="dur">24:10</span></div></figure>
+      <figure class="vid r" style="--d:0.07s"><div class="mi"><img src="img/mini_deporte.jpg" alt="Miniatura de ejemplo: «La final que nadie quiso ganar», un futbolista de espaldas bajo la lluvia" width="1088" height="608" loading="lazy" decoding="async"><span class="dur">18:42</span></div></figure>
+      <figure class="vid r" style="--d:0.14s"><div class="mi"><img src="img/mini_crimen.jpg" alt="Miniatura de ejemplo: «La casa del número 13», una casa de noche tras una cinta policial" width="1088" height="608" loading="lazy" decoding="async"><span class="dur">31:05</span></div></figure>
+      <figure class="vid r" style="--d:0.21s"><div class="mi"><img src="img/mini_autor.jpg" alt="Miniatura de ejemplo: «Poe: sus últimos 5 días», retrato al óleo de Edgar Allan Poe" width="1088" height="608" loading="lazy" decoding="async"><span class="dur">27:33</span></div></figure>
+      <figure class="vid r" style="--d:0.28s"><div class="mi"><img src="img/mini_misterio.jpg" alt="Miniatura de ejemplo: «129 hombres. Ningún regreso.», dos barcos atrapados en el hielo" width="1088" height="608" loading="lazy" decoding="async"><span class="dur">22:17</span></div></figure>
+    </div>
+    <p class="nota-mini r">Miniaturas de ejemplo, generadas con IA para esta página.</p>
+    <div class="distinto">
+      <div class="r"><b>Material de cada tema</b>Fotos y clips que acompañan lo que cuentas, no un fondo que se repite.</div>
+      <div class="r" style="--d:.08s"><b>Sin repetir clips</b>REOR recuerda lo que ya usaste y lo evita en los vídeos siguientes.</div>
+      <div class="r" style="--d:.16s"><b>Montaje que cambia</b>Transiciones, mapas y rótulos distintos de un vídeo a otro.</div>
+      <div class="r" style="--d:.24s"><b>Semáforo de parecido</b>Te avisa si un vídeo se parece demasiado a los anteriores de tu canal.</div>
+    </div>
+    <p class="aviso">No podemos garantizar cómo tratará YouTube a tu canal: eso depende de YouTube y de lo que publiques. Lo que sí hacemos es trabajar para que cada vídeo sea único y no parezca hecho en serie.</p>
+  </div>
+</section>
+
+<section class="band" id="material">
+  <div class="wrap mat">
+    <div class="r">
+      <h2>Material real primero</h2>
+      <p class="lead">YouTube distingue un canal con criterio de uno hecho en serie. Por eso REOR busca primero fotos y vídeos reales del tema y deja la IA para lo que no existe.</p>
+      <ul class="lista">
+        <li><b>Acorde con tu locución:</b> cada escena enseña lo que estás contando en ese momento.</li>
+        <li><b>Tope de IA que eliges tú:</b> 30 % por defecto, menos si quieres.</li>
+        <li><b>Cada imagen pasa una revisión</b> antes de entrar en el montaje.</li>
+        <li><b>Tu llamada a la acción:</b> REOR coge tus vídeos de CTA de tu carpeta.</li>
+      </ul>
+      <div class="fuentes"><span>Bancos de vídeo libre</span><span>Bancos de fotos</span><span>Archivos públicos</span><span>Museos y bibliotecas</span><span>Agencias espaciales</span><span>Fotos del tema</span><span>YouTube del tema, si lo activas</span></div>
+    </div>
+    <div class="r" style="--d:.12s">
+      <div class="rejilla" id="rejilla" role="img" aria-label="Mezcla de material de un documental de 32 minutos: 46 % vídeo real, 33 % imagen real, 19 % IA y 2 % YouTube"></div>
+      <div class="cuenta" id="cuenta"></div>
+      <p class="nota">Mezcla en pantalla de un documental real de 32 minutos generado con REOR.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="costes">
+  <div class="wrap">
+    <div class="sec-h r">
+      <h2>Lo que cuesta cada vídeo, antes de hacerlo</h2>
+      <p class="lead">Las APIs las pagas tú, directamente a cada proveedor y sin comisión de REOR. Antes de generar ves el presupuesto; si un vídeo se dispara, el fusible corta el gasto y lo termina con material libre.</p>
+    </div>
+    <div class="calc">
+      <div class="panel r">
+        <div class="ctl"><div class="lb">Ritmo de cada canal</div>
+          <div class="seg dos" id="ritmo"><button type="button" data-v="30" aria-pressed="true">Un vídeo al día</button><button type="button" data-v="15" aria-pressed="false">Día sí, día no</button></div></div>
+        <div class="ctl"><label for="can">Canales por ordenador <span class="num" id="can-v">5</span></label><input type="range" id="can" min="1" max="10" step="1" value="5"></div>
+        <div class="ctl"><label for="min">Duración de cada vídeo <span class="num" id="min-v">20 min</span></label><input type="range" id="min" min="3" max="60" step="1" value="20"></div>
+        <div class="ctl"><div class="lb">Tipo de vídeo</div>
+          <div class="seg" id="perfil"><button type="button" data-r="0.02" aria-pressed="false">Mucho vídeo real</button><button type="button" data-r="0.05" aria-pressed="true">Mezcla habitual</button><button type="button" data-r="0.07" aria-pressed="false">Corto o con más IA</button></div>
+          <p class="nota" id="perfil-n">≈ 0,05 € por minuto, como el documental de 32 minutos de las pruebas.</p></div>
+        <div class="ctl" style="margin-bottom:0"><div class="lb">Licencia</div>
+          <div class="seg dos" id="lic"><button type="button" data-l="50" aria-pressed="true">Individual</button><button type="button" data-l="125" aria-pressed="false">Estudio</button></div>
+          <p class="nota" id="lic-n">Individual: un ordenador trabajando.</p></div>
+      </div>
+      <div class="panel r" style="--d:.12s" aria-live="polite">
+        <div class="res-top"><div class="num llamas" id="r-tot">1,33 €</div><p id="r-sub">por vídeo, con la licencia incluida · 5 canales, 150 vídeos al mes</p></div>
+        <div class="barra" id="barra" aria-hidden="true"><i id="b-lic" style="background:var(--red)"></i><i id="b-api" style="background:var(--gold)"></i></div>
+        <p class="nota" id="b-txt">Por vídeo: licencia y APIs.</p>
+        <div class="filas">
+          <div><span>APIs de cada vídeo</span><span class="num" id="f-api">1,00 €</span></div>
+          <div><span id="f-lic-l">Licencia Individual, repartida</span><span class="num" id="f-licv">0,33 €</span></div>
+          <div class="tot"><span id="f-mes-l">Al mes, todo junto (150 vídeos)</span><span class="num" id="f-mes">200,00 €</span></div>
+        </div>
+        <div class="escala" id="escala"></div>
+        <p class="nota" id="f-fus">Si un vídeo se dispara, el fusible corta el gasto en 3,00 €. Sin contar la voz si la genera una IA (con tu voz grabada no cuesta) ni las miniaturas (hasta 0,07 $ cada una).</p>
+      </div>
+    </div>
+    <div class="pruebas r">
+      <h3>Pruebas reales, del libro de gasto de REOR</h3>
+      <p class="nota">Noviembre de 2026. El coste por minuto baja cuando hay más vídeo real y sube con las imágenes IA.</p>
+      <div class="pr h"><span>Vídeo</span><span class="num">Duración</span><span class="num g">Generación</span><span class="num">Coste</span><span class="bh">Por minuto</span></div>
+      <div id="pruebas"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="planes">
+  <div class="lampara" id="lampara" aria-hidden="true"><i class="cono izq"></i><i class="cono der"></i><i class="halo"></i><i class="linea"></i></div>
+  <div class="wrap">
+    <div class="sec-h r">
+      <h2>Dos planes, <span class="llamas">todas las funciones</span></h2>
+      <p class="lead">La diferencia es cuántos ordenadores trabajan con REOR. Con Estudio, cada ordenador sale más barato y, a más volumen, cada vídeo también. Las actualizaciones y la guía de puesta en marcha van incluidas.</p>
+    </div>
+    <div class="seg dos periodo r" id="periodo"><button type="button" data-p="m" aria-pressed="true">Mensual</button><button type="button" data-p="a" aria-pressed="false">Anual · 2 meses gratis</button></div>
+    <div class="planes">
+      <div class="plan dest r"><div class="ge" aria-hidden="true"></div>
+        <h3 style="font-size:22px">Individual</h3>
+        <p class="quien">Para un creador con sobremesa y portátil.</p>
+        <div class="precio"><span class="num" data-m="50" data-a="500">50 €</span><span data-m="al mes" data-a="al año">al mes</span></div>
+        <div class="equiv" data-m="" data-a="Sale a 41,67 € al mes"></div>
+        <ul><li>Todas las funciones de REOR</li><li>Hasta 4 vídeos a la vez y 10 en cola</li><li>2 ordenadores registrados, 1 a la vez</li><li>Pasar de uno a otro con «Usar aquí»</li><li>Actualizaciones dentro del programa</li><li>Tus claves y proyectos, solo en tu equipo</li></ul>
+        <a class="btn p" href="#pide" data-plan="Individual">Empezar con Individual</a>
+      </div>
+      <div class="plan r" style="--d:.12s"><div class="ge" aria-hidden="true"></div>
+        <h3 style="font-size:22px">Estudio</h3>
+        <p class="quien">Para equipos y agencias que llevan muchos canales.</p>
+        <div class="precio"><span class="num" data-m="125" data-a="1.250">125 €</span><span data-m="al mes" data-a="al año">al mes</span></div>
+        <div class="equiv" data-m="41,67 € por puesto" data-a="Sale a 104,17 € al mes">41,67 € por puesto</div>
+        <ul><li>Todo lo del plan Individual</li><li>3 ordenadores trabajando a la vez</li><li>Hasta 6 registrados: sobremesa y portátil por persona</li><li>Una sola clave para todo el equipo</li><li>A más volumen, cada vídeo más barato</li></ul>
+        <a class="btn" href="#pide" data-plan="Estudio">Empezar con Estudio</a>
+      </div>
+    </div>
+    <p class="apis">Las APIs se pagan aparte, a cada proveedor: ≈ 0,02–0,07 € por minuto de vídeo. Solo necesitas las claves de lo que uses, empezando por la del motor que elijas.</p>
+  </div>
+</section>
+
+<section class="band alt" id="preguntas">
+  <div class="wrap">
+    <div class="sec-h r"><h2>Preguntas antes de empezar</h2></div>
+    <div class="faq">
+      <div class="r"><h3>¿Necesito CapCut?</h3><p>Sí. REOR te entrega el proyecto de CapCut montado y tú lo abres, retocas si quieres y exportas el MP4. CapCut se descarga desde su web.</p></div>
+      <div class="r" style="--d:.08s"><h3>¿Qué claves de API necesito?</h3><p>La del motor que elijas: Gemini, OpenAI o Claude. Las demás dependen de lo que uses: imágenes IA y miniaturas, una voz IA si no pones la tuya y la búsqueda del material. La guía del programa te lleva clave a clave y te dice dónde sacar cada una.</p></div>
+      <div class="r"><h3>¿Y si se acaba el saldo a mitad de vídeo?</h3><p>REOR lo detecta, pausa el vídeo y te avisa. Recargas y sigue donde estaba, sin perder lo hecho.</p></div>
+      <div class="r" style="--d:.08s"><h3>¿Dónde quedan mis claves y mis vídeos?</h3><p>En tu ordenador. Las claves se guardan cifradas solo en tu equipo y los proyectos en las carpetas que elijas. Desinstalar REOR no los borra.</p></div>
+      <div class="r"><h3>¿Sirve para cualquier tema?</h3><p>Hay dos modos: Evergreen, para temas atemporales, y Tendencia, para actualidad, que busca el material más reciente. Los vídeos salen en el idioma de tu locución.</p></div>
+      <div class="r" style="--d:.08s"><h3>¿Usa clips de YouTube?</h3><p>Solo si lo activas y aceptas las condiciones. Son fragmentos cortos del tema, revisados, y la fuente sale en los créditos.</p></div>
+      <div class="r"><h3>¿Funciona en Mac?</h3><p>Hoy no: REOR es para Windows 10 y 11 de 64 bits, con conexión a internet.</p></div>
+      <div class="r" style="--d:.08s"><h3>¿Puedo usarlo en dos ordenadores?</h3><p>Con Individual tienes dos registrados y usas uno a la vez. Con Estudio, tres a la vez y hasta seis registrados.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pide">
+  <div class="wrap pide">
+    <div class="r">
+      <h2>Pide tu <span class="llamas">licencia</span></h2>
+      <p class="lead">Cuéntanos qué haces y te escribimos con el plan que te encaja y cómo empezar. Te contesta una persona.</p>
+      <ol class="como">
+        <li><div><b>Rellenas esto</b>Medio minuto. Solo tu nombre es obligatorio.</div></li>
+        <li><div><b>Hablamos</b>Te resolvemos las dudas y te decimos cómo contratar.</div></li>
+        <li><div><b>Recibes tu clave</b>La activas dentro del programa y sigues la guía.</div></li>
+      </ol>
+    </div>
+    <form class="fcaja r" id="f-pide" style="--d:.1s" novalidate aria-label="Pedir información de REOR">
+      <div>
+        <label for="f-nombre">Tu nombre</label>
+        <input type="text" id="f-nombre" name="nombre" autocomplete="name" maxlength="80" required aria-describedby="f-nombre-err">
+        <p class="ferr" id="f-nombre-err" role="alert"></p>
+      </div>
+      <fieldset>
+        <legend>¿Qué plan te interesa?</legend>
+        <div class="opc">
+          <label><input type="radio" name="plan" value="Individual"><span>Individual</span></label>
+          <label><input type="radio" name="plan" value="Estudio"><span>Estudio</span></label>
+          <label><input type="radio" name="plan" value="Aún no lo sé" checked><span>Aún no lo sé</span></label>
+        </div>
+      </fieldset>
+      <div class="f2">
+        <div>
+          <label for="f-canal">Canal o temática <small>(opcional)</small></label>
+          <input type="text" id="f-canal" name="canal" maxlength="120" placeholder="Historia, crimen real, deporte…">
+        </div>
+        <div>
+          <label for="f-videos">Vídeos al mes <small>(opcional)</small></label>
+          <select id="f-videos" name="videos">
+            <option value="">Elige</option>
+            <option>De 1 a 4</option>
+            <option>De 5 a 15</option>
+            <option>De 16 a 30</option>
+            <option>Más de 30</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label for="f-msg">¿Qué quieres saber? <small>(opcional)</small></label>
+        <textarea id="f-msg" name="mensaje" maxlength="600" rows="3"></textarea>
+      </div>
+      <div class="fbot">
+        <button class="btn wa" type="submit" id="f-wa" data-via="wa">Enviar por WhatsApp</button>
+        <button class="btn" type="submit" id="f-mail" data-via="mail">Enviar por correo</button>
+      </div>
+      <p class="fok" id="f-ok" role="status" hidden></p>
+      <p class="fnota">Al enviar se abre WhatsApp o tu correo con el mensaje ya escrito, y lo mandas tú. Esta página no guarda tus datos ni los envía a nadie más.</p>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="descargar">
+  <canvas id="fuego2" aria-hidden="true"></canvas>
+  <div class="wrap final">
+    <div class="r">
+      <h2>¿Ya tienes tu clave? <span class="llamas">Descárgalo</span></h2>
+      <ol class="pasos3">
+        <li><div><b>Descarga e instala REOR</b>Un clic y se baja el instalador, algo más de 400 MB, para Windows 10 u 11 de 64 bits. Si Windows avisa al abrirlo, pulsa «Más información» y «Ejecutar de todas formas».</div></li>
+        <li><div><b>Activa tu licencia</b>Con la clave que te damos al contratar, dentro del programa, en dos minutos.</div></li>
+        <li><div><b>Sigue la guía</b>Pon tus claves y empieza con una locución de 3 a 5 minutos.</div></li>
+      </ol>
+      <div class="ctas"><a class="btn p late" href="https://github.com/ivanduartelopez-debug/REOR-actualizaciones/releases/latest/download/REOR_Setup.exe" target="_blank" rel="noopener nofollow" data-descarga>Descargar para Windows</a><a class="btn" href="#pide">Todavía no la tengo</a></div>
+    </div>
+    <img class="r" style="--d:.12s" src="img/portada.jpg" alt="Pantalla de inicio de REOR PRO" loading="lazy" width="1280" height="720">
+  </div>
+</section>
+
+<div class="gracias" id="gracias" role="dialog" aria-modal="true" aria-labelledby="gr-t" aria-describedby="gr-lead" hidden>
+  <canvas id="fuego3" aria-hidden="true"></canvas>
+  <div class="gr-flash" aria-hidden="true"></div>
+  <div class="gr-flecha" id="gr-flecha" aria-hidden="true"><svg viewBox="0 0 46 62" fill="none" stroke="#FFB547" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 58C10 34 20 18 38 6"/><path d="M22 5h17v17"/></svg><span>Tu descarga está aquí arriba</span></div>
+  <div class="gr-caja">
+    <img class="gr-icono gr-a" src="img/icono.png" alt="" width="64" height="64">
+    <p class="gr-k gr-a" id="gr-k" style="--d:.25s">Gracias por descargar REOR</p>
+    <h2 class="gr-a" id="gr-t" tabindex="-1" style="--d:.55s">Que arda <span class="llamas">internet</span></h2>
+    <p class="gr-lead gr-a" id="gr-lead" style="--d:1.1s">Tu descarga empieza en unos instantes. Son algo más de 400 MB: según tu conexión, unos minutos.</p>
+    <p class="gr-estado gr-a" id="gr-estado" role="status" style="--d:1.25s"><i aria-hidden="true"></i><span>Preparando la descarga…</span></p>
+    <ol class="gr-pasos gr-a" style="--d:1.45s">
+      <li><b>Abre el instalador</b>Pulsa el archivo en las descargas del navegador (arriba a la derecha, o Ctrl+J). Si pregunta, «Conservar»; si Windows avisa, «Más información» y «Ejecutar de todas formas».</li>
+      <li><b>Activa tu licencia</b>Con la clave que te damos al contratar.</li>
+      <li><b>Sigue la guía</b>Y empieza con una locución de 3 a 5 minutos.</li>
+    </ol>
+    <div class="gr-pie gr-a" style="--d:1.6s">
+      <span id="gr-otra">¿No ha empezado? <a id="gr-otra-a" href="https://github.com/ivanduartelopez-debug/REOR-actualizaciones/releases/latest/download/REOR_Setup.exe" target="_blank" rel="noopener nofollow" data-descarga>Descárgalo otra vez</a></span>
+      <button class="btn" type="button" id="gr-volver">Volver a la página</button>
+    </div>
+  </div>
+</div>
+
+<footer><div class="wrap"><span>REOR PRO · Crea más. Gasta menos.</span><span class="contacto" id="contacto" data-correo="reor.app.oficial@gmail.com" data-whatsapp="34747011878">Soporte: <a href="mailto:reor.app.oficial@gmail.com?subject=Soporte%20REOR">reor.app.oficial@gmail.com</a></span><span>Windows 10 y 11 · © 2026</span></div></footer>
+
+<script>
+/* Motor de sonido de REOR (copia de aplicacion/ui_nueva/motor_sonido.js): todo sintetizado, sin archivos ni música de terceros */
+/*
+ * REOR · motor de sonido (sala de escucha). Todo sintetizado con Web Audio, sin archivos.
+ * Mismo motor para escuchar en directo y para grabar en un OfflineAudioContext.
+ *
+ * Cadena: voces → bus (efectos | ambiente: volumen) → maestro → paso alto 28 Hz → compresor suave → altavoz.
+ * Cada bus tiene dos reverberaciones propias (sala corta y sala grande) que pasan por su volumen.
+ */
+(function (global) {
+  'use strict';
+  const CACHE = new WeakMap();
+
+  // Ruido en bucle SIN costura: el principio se funde con lo que vendría después del final.
+  function ruido(c, tipo) {
+    let m = CACHE.get(c); if (!m) CACHE.set(c, (m = {}));
+    if (m[tipo]) return m[tipo];
+    const seg = tipo === 'blanco' ? 2 : 8;
+    const sr = c.sampleRate, n = Math.floor(sr * seg), X = Math.floor(sr * 0.25);
+    const b = c.createBuffer(2, n, sr);
+    for (let ch = 0; ch < 2; ch++) {
+      const tmp = new Float32Array(n + X);
+      let u = 0, b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+      for (let i = 0; i < n + X; i++) {
+        const w = Math.random() * 2 - 1;
+        if (tipo === 'marron') { u = (u + 0.02 * w) / 1.02; tmp[i] = u * 3.5; }
+        else if (tipo === 'rosa') {
+          b0 = 0.99886 * b0 + w * 0.0555179; b1 = 0.99332 * b1 + w * 0.0750759; b2 = 0.969 * b2 + w * 0.153852;
+          b3 = 0.8665 * b3 + w * 0.3104856; b4 = 0.55 * b4 + w * 0.5329522; b5 = -0.7616 * b5 - w * 0.016898;
+          tmp[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.11; b6 = w * 0.115926;
+        } else tmp[i] = w;
+      }
+      const d = b.getChannelData(ch);
+      for (let i = 0; i < n; i++) d[i] = i < X ? tmp[i] * (i / X) + tmp[n + i] * (1 - i / X) : tmp[i];
+    }
+    return (m[tipo] = b);
+  }
+
+  // Respuesta de una sala: ruido que se apaga y se oscurece con el tiempo (estéreo, sin metal).
+  function respuesta(c, dur, brillo) {
+    const sr = c.sampleRate, n = Math.floor(sr * dur), b = c.createBuffer(2, n, sr);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = b.getChannelData(ch); let lp = 0;
+      for (let i = 0; i < n; i++) {
+        const x = i / n;
+        const fc = 250 + brillo * Math.exp(-x * 4);
+        const a = 1 - Math.exp(-2 * Math.PI * fc / sr);
+        lp += a * ((Math.random() * 2 - 1) - lp);
+        const entrada = i < sr * 0.006 ? i / (sr * 0.006) : 1;
+        d[i] = lp * Math.pow(1 - x, 1.4) * Math.exp(-x * 4.2) * entrada;
+      }
+    }
+    return b;
+  }
+
+  function crea(c) {
+    const K = { c };
+    K.master = c.createGain();
+    const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 28;
+    const comp = c.createDynamicsCompressor();
+    comp.threshold.value = -16; comp.knee.value = 10; comp.ratio.value = 3; comp.attack.value = 0.004; comp.release.value = 0.25;
+    K.master.connect(hp); hp.connect(comp); comp.connect(c.destination);
+    K.salida = comp;
+    const irSala = respuesta(c, 1.1, 6500), irGrande = respuesta(c, 4.2, 3200);
+    const bus = () => {
+      const B = { in: c.createGain() };
+      B.in.connect(K.master);
+      B.sala = c.createConvolver(); B.sala.buffer = irSala; B.sala.connect(B.in);
+      B.cat = c.createConvolver(); B.cat.buffer = irGrande; B.cat.connect(B.in);
+      return B;
+    };
+    K.ef = bus(); K.amb = bus();
+    return K;
+  }
+
+  // Un bus con ganancia propia (para igualar el volumen de cada sonido) que respeta las reverberaciones.
+  function sub(K, B, k) {
+    const c = K.c, E = { in: c.createGain(), sala: c.createGain(), cat: c.createGain() };
+    E.in.gain.value = E.sala.gain.value = E.cat.gain.value = k;
+    E.in.connect(B.in); E.sala.connect(B.sala); E.cat.connect(B.cat);
+    return E;
+  }
+
+  // Salida de una voz: en seco al bus y con envíos a las reverberaciones.
+  function via(K, B, o) {
+    const c = K.c, g = c.createGain(); g.gain.value = o.nivel == null ? 1 : o.nivel;
+    let n = g;
+    if (o.pan) { const p = c.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, o.pan)); g.connect(p); n = p; }
+    n.connect(B.in);
+    if (o.sala) { const s = c.createGain(); s.gain.value = o.sala; n.connect(s); s.connect(B.sala); }
+    if (o.cat) { const s = c.createGain(); s.gain.value = o.cat; n.connect(s); s.connect(B.cat); }
+    return g;
+  }
+  function env(p, t, a, pico, d) {
+    p.setValueAtTime(0.0001, t);
+    p.exponentialRampToValueAtTime(Math.max(0.0002, pico), t + a);
+    p.exponentialRampToValueAtTime(0.0001, t + a + d);
+  }
+  const azar = (a, b) => a + Math.random() * (b - a);
+
+  // ───────── instrumentos ─────────
+  // Madera (tipo marimba): fundamental, parciales 3,93 y 9,8 que se apagan antes, y un roce de mazo.
+  function madera(K, B, t, f, nivel, dur, o) {
+    o = o || {};
+    const c = K.c, out = via(K, B, { nivel, pan: o.pan || 0, sala: o.sala == null ? 0.16 : o.sala });
+    [[1, 1, dur], [3.93, 0.3, dur * 0.3], [9.8, 0.06, dur * 0.1]].forEach(([r, a, d]) => {
+      const os = c.createOscillator();
+      os.frequency.setValueAtTime(f * r * 1.012, t); os.frequency.exponentialRampToValueAtTime(f * r, t + 0.012);
+      const g = c.createGain(); env(g.gain, t, 0.0015, a, d); os.connect(g); g.connect(out); os.start(t); os.stop(t + d + 0.05);
+    });
+    const n = c.createBufferSource(); n.buffer = ruido(c, 'blanco');
+    const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = Math.min(9000, f * 5); bp.Q.value = 0.8;
+    const gn = c.createGain(); env(gn.gain, t, 0.0008, 0.16, 0.01); n.connect(bp); bp.connect(gn); gn.connect(out);
+    n.start(t, Math.random()); n.stop(t + 0.03);
+  }
+  // Campana de cristal (FM): el brillo del ataque se apaga y queda un tono limpio.
+  function campana(K, B, t, f, nivel, dur, o) {
+    o = o || {};
+    const c = K.c, out = via(K, B, { nivel, pan: o.pan || 0, sala: o.sala == null ? 0.25 : o.sala, cat: o.cat || 0 });
+    const car = c.createOscillator(); car.frequency.value = f;
+    const mod = c.createOscillator(); mod.frequency.value = f * (o.razon || 3.5);
+    const mg = c.createGain(); const idx = f * (o.indice == null ? 1.4 : o.indice);
+    mg.gain.setValueAtTime(idx, t); mg.gain.exponentialRampToValueAtTime(Math.max(0.01, idx * 0.02), t + dur * 0.35);
+    mod.connect(mg); mg.connect(car.frequency);
+    const g = c.createGain(); env(g.gain, t, 0.002, 1, dur); car.connect(g); g.connect(out);
+    const c2 = c.createOscillator(); c2.frequency.value = f * 2.005;
+    const g2 = c.createGain(); env(g2.gain, t, 0.002, 0.1, dur * 0.4); c2.connect(g2); g2.connect(out);
+    [car, mod, c2].forEach((x) => { x.start(t); x.stop(t + dur + 0.1); });
+  }
+  // Golpe blando (como una tecla buena): cuerpo grave corto y un roce oscuro.
+  function golpe(K, B, t, f, nivel, o) {
+    o = o || {};
+    const c = K.c, out = via(K, B, { nivel, pan: o.pan || 0, sala: o.sala == null ? 0.06 : o.sala });
+    const os = c.createOscillator(); os.frequency.setValueAtTime(f * 1.4, t); os.frequency.exponentialRampToValueAtTime(f, t + 0.02);
+    const g = c.createGain(); env(g.gain, t, 0.002, 1, o.d || 0.05); os.connect(g); g.connect(out); os.start(t); os.stop(t + 0.12);
+    const n = c.createBufferSource(); n.buffer = ruido(c, 'rosa');
+    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = o.brillo || 1800;
+    const gn = c.createGain(); env(gn.gain, t, 0.001, 0.5, 0.014); n.connect(lp); lp.connect(gn); gn.connect(out);
+    n.start(t, Math.random() * 4); n.stop(t + 0.04);
+  }
+  // Soplo de aire que cruza de un lado a otro.
+  function soplo(K, B, t, f0, f1, dur, nivel, o) {
+    o = o || {};
+    const c = K.c, out = via(K, B, { nivel, sala: o.sala == null ? 0.1 : o.sala });
+    const n = c.createBufferSource(); n.buffer = ruido(c, 'rosa');
+    const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = o.q || 0.8;
+    bp.frequency.setValueAtTime(f0, t); bp.frequency.exponentialRampToValueAtTime(f1, t + dur * 0.8);
+    const g = c.createGain(); g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(1, t + dur * 0.38); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    const p = c.createStereoPanner(); p.pan.setValueAtTime(o.pan0 == null ? -0.4 : o.pan0, t); p.pan.linearRampToValueAtTime(o.pan1 == null ? 0.4 : o.pan1, t + dur);
+    n.connect(bp); bp.connect(g); g.connect(p); p.connect(out);
+    n.start(t, Math.random() * 4); n.stop(t + dur + 0.05);
+  }
+  // Chispa: un chasquido muy corto, con su sitio en el estéreo.
+  function chispa(K, B, t, nivel, o) {
+    o = o || {};
+    const c = K.c, out = via(K, B, { nivel, pan: o.pan == null ? azar(-0.7, 0.7) : o.pan, sala: o.sala == null ? 0.08 : o.sala });
+    const n = c.createBufferSource(); n.buffer = ruido(c, 'blanco');
+    const f = c.createBiquadFilter(); f.type = o.tipo || 'highpass'; f.frequency.value = o.f || azar(2600, 5000); f.Q.value = o.q || 0.7;
+    const g = c.createGain(); const d = o.d || azar(0.002, 0.01); env(g.gain, t, 0.0004, 1, d);
+    n.connect(f); f.connect(g); g.connect(out); n.start(t, Math.random() * 1.8); n.stop(t + d + 0.02);
+  }
+  // Leña que estalla: un golpe tonal corto y un chasquido.
+  function estallido(K, B, t, nivel, o) {
+    o = o || {};
+    const c = K.c, pan = o.pan == null ? azar(-0.6, 0.6) : o.pan;
+    const out = via(K, B, { nivel, pan, sala: o.sala == null ? 0.22 : o.sala });
+    const f = azar(260, 680);
+    const os = c.createOscillator(); os.frequency.setValueAtTime(f * 1.6, t); os.frequency.exponentialRampToValueAtTime(f, t + 0.01);
+    const g = c.createGain(); env(g.gain, t, 0.0008, 0.5, 0.03); os.connect(g); g.connect(out); os.start(t); os.stop(t + 0.07);
+    chispa(K, B, t, nivel * 0.9, { tipo: 'bandpass', f: azar(1200, 2200), q: 1.5, d: 0.012, pan, sala: 0.2 });
+  }
+  // La llama que prende: un «fum» grave, aire que se abre y chispas.
+  function ignicion(K, B, t, nivel) {
+    const c = K.c, out = via(K, B, { nivel, sala: 0.3 });
+    const os = c.createOscillator(); os.frequency.setValueAtTime(95, t); os.frequency.exponentialRampToValueAtTime(42, t + 0.45);
+    const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.7, t + 0.04); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.7);
+    os.connect(g); g.connect(out); os.start(t); os.stop(t + 0.75);
+    const n = c.createBufferSource(); n.buffer = ruido(c, 'rosa');
+    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.9;
+    lp.frequency.setValueAtTime(180, t); lp.frequency.exponentialRampToValueAtTime(3200, t + 0.22); lp.frequency.exponentialRampToValueAtTime(500, t + 1.1);
+    const gn = c.createGain(); gn.gain.setValueAtTime(0.0001, t); gn.gain.exponentialRampToValueAtTime(0.55, t + 0.16); gn.gain.exponentialRampToValueAtTime(0.0001, t + 1.2);
+    n.connect(lp); lp.connect(gn); gn.connect(out); n.start(t, Math.random() * 3); n.stop(t + 1.25);
+    for (let i = 0; i < 7; i++) chispa(K, B, t + azar(0.1, 0.8), nivel * azar(0.15, 0.4));
+  }
+
+  // Notas (re mayor): todo suena en la misma tonalidad.
+  const N = { D3: 146.83, A3: 220, D4: 293.66, F4: 349.23, A4: 440, C5: 523.25, D5: 587.33, E5: 659.25, Fs5: 739.99, A5: 880, B5: 987.77,
+    D6: 1174.66, E6: 1318.51, Fs6: 1479.98, A6: 1760, B6: 1975.53, D7: 2349.32 };
+
+  // ───────── familias ─────────
+  // Cada sonido: (K, B, t). Los niveles se igualan con AJUSTE (medido: ver la sala de escucha).
+  const FAMILIAS = {
+    brasa: {
+      nombre: 'Brasa', lema: 'Madera cálida y chispas', desc: 'Toques de madera afinados, aire que cruza al cambiar de pantalla y una llama que prende en el botón principal. La más REOR.',
+      pulsar: (K, B, t) => madera(K, B, t, N.D5, 1, 0.12),
+      pestana: (K, B, t) => madera(K, B, t, N.A5, 1, 0.08, { sala: 0.1 }),
+      encender: (K, B, t) => { madera(K, B, t, N.D5, 0.9, 0.1); madera(K, B, t + 0.055, N.A5, 0.85, 0.13); },
+      apagar: (K, B, t) => { madera(K, B, t, N.A5, 0.8, 0.08); madera(K, B, t + 0.055, N.D5, 0.85, 0.1); },
+      pantalla: (K, B, t) => { soplo(K, B, t, 380, 1500, 0.26, 1); chispa(K, B, t + 0.18, 0.16, { d: 0.004 }); chispa(K, B, t + 0.23, 0.11, { d: 0.003 }); },
+      principal: (K, B, t) => ignicion(K, B, t, 1),
+      guardado: (K, B, t) => { madera(K, B, t, N.D5, 1, 0.25); madera(K, B, t + 0.09, N.A5, 1, 0.38); },
+      error: (K, B, t) => { madera(K, B, t, N.F4, 1, 0.14, { sala: 0.08 }); madera(K, B, t + 0.12, N.D4, 1, 0.2, { sala: 0.08 }); },
+      terminado: (K, B, t) => { [N.D5, N.Fs5, N.A5, N.D6].forEach((f, i) => madera(K, B, t + i * 0.085, f, 1, 0.45, { pan: (i - 1.5) * 0.18 })); campana(K, B, t + 0.36, N.D7, 0.25, 1.6, { indice: 0.6, sala: 0.5 }); },
+    },
+    cristal: {
+      nombre: 'Cristal', lema: 'Limpio y brillante', desc: 'Toques de cristal muy cortos y campanas con algo de sala. Elegante y discreta, al estilo de las aplicaciones de Apple.',
+      pulsar: (K, B, t) => campana(K, B, t, N.A6, 1, 0.07, { indice: 0.8, sala: 0.18 }),
+      pestana: (K, B, t) => campana(K, B, t, N.D7, 1, 0.05, { indice: 0.6, sala: 0.12 }),
+      encender: (K, B, t) => { campana(K, B, t, N.E6, 0.9, 0.22); campana(K, B, t + 0.05, N.B6, 0.8, 0.3); },
+      apagar: (K, B, t) => { campana(K, B, t, N.B6, 0.8, 0.18); campana(K, B, t + 0.05, N.E6, 0.85, 0.24); },
+      pantalla: (K, B, t) => soplo(K, B, t, 1800, 6000, 0.2, 1, { q: 0.6, sala: 0.15 }),
+      principal: (K, B, t) => { [N.D6, N.Fs6, N.A6].forEach((f, i) => campana(K, B, t + i * 0.025, f, 0.8, 1.4, { sala: 0.45, indice: 1 })); golpe(K, B, t, 73.4, 0.6, { d: 0.5, sala: 0.2 }); },
+      guardado: (K, B, t) => { campana(K, B, t, N.E6, 1, 0.5); campana(K, B, t + 0.09, N.B6, 1, 0.7); },
+      error: (K, B, t) => { campana(K, B, t, N.A5, 1, 0.35, { indice: 0.5, razon: 1.41 }); campana(K, B, t + 0.13, N.F4 * 2, 1, 0.45, { indice: 0.5, razon: 1.41 }); },
+      terminado: (K, B, t) => [N.D6, N.Fs6, N.A6, N.D7].forEach((f, i) => campana(K, B, t + i * 0.09, f, 1, 1.6, { pan: (i - 1.5) * 0.2, sala: 0.5 })),
+    },
+    seda: {
+      nombre: 'Seda', lema: 'Casi no se oye', desc: 'Golpes blandos, como una buena tecla. Solo lo justo para notar que algo ha pasado. Para quien quiere silencio con tacto.',
+      pulsar: (K, B, t) => golpe(K, B, t, 170, 1),
+      pestana: (K, B, t) => golpe(K, B, t, 220, 1, { brillo: 1400 }),
+      encender: (K, B, t) => { golpe(K, B, t, 200, 1); chispa(K, B, t + 0.01, 0.25, { pan: 0, f: 4000, sala: 0 }); },
+      apagar: (K, B, t) => golpe(K, B, t, 150, 1, { brillo: 1200 }),
+      pantalla: (K, B, t) => soplo(K, B, t, 260, 700, 0.22, 1, { q: 0.7, sala: 0.05 }),
+      principal: (K, B, t) => { golpe(K, B, t, 110, 1, { d: 0.12, sala: 0.15 }); soplo(K, B, t, 200, 900, 0.4, 0.6, { sala: 0.15 }); },
+      guardado: (K, B, t) => { campana(K, B, t, N.A4 * 1.5, 1, 0.3, { indice: 0.2, sala: 0.15 }); },
+      error: (K, B, t) => { golpe(K, B, t, 140, 1); golpe(K, B, t + 0.1, 118, 1); },
+      terminado: (K, B, t) => { campana(K, B, t, N.D5, 1, 0.6, { indice: 0.2, sala: 0.3 }); campana(K, B, t + 0.12, N.A5, 1, 0.8, { indice: 0.2, sala: 0.3 }); },
+    },
+    actual: {
+      nombre: 'La de la 1.0.321', lema: 'La que tienes ahora', desc: 'La que trae la versión que te acabo de subir, para que compares. Sin sala ni estéreo.',
+      pulsar: (K, B, t) => viejo.tic(K, B, t),
+      pestana: (K, B, t) => viejo.tic(K, B, t),
+      encender: (K, B, t) => viejo.tic(K, B, t, 1.25),
+      apagar: (K, B, t) => viejo.tic(K, B, t, 0.8),
+      pantalla: (K, B, t) => viejo.paso(K, B, t),
+      principal: (K, B, t) => viejo.encender(K, B, t),
+      guardado: (K, B, t) => viejo.ok(K, B, t),
+      error: (K, B, t) => viejo.aviso(K, B, t),
+      terminado: (K, B, t) => viejo.ok(K, B, t),
+    },
+  };
+  // Copia fiel de los sonidos de la 1.0.321 (solo para comparar).
+  const viejo = {
+    tic(K, B, t, tono) {
+      const c = K.c, f = tono || 1;
+      const os = c.createOscillator(); os.frequency.setValueAtTime(720 * f, t); os.frequency.exponentialRampToValueAtTime(380 * f, t + 0.05);
+      const g = c.createGain(); env(g.gain, t, 0.003, 0.3, 0.07); os.connect(g); g.connect(B.in); os.start(t); os.stop(t + 0.1);
+      const n = c.createBufferSource(); n.buffer = ruido(c, 'blanco'); const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 3500 * f; bp.Q.value = 1.4;
+      const gn = c.createGain(); env(gn.gain, t, 0.001, 0.07, 0.012); n.connect(bp); bp.connect(gn); gn.connect(B.in); n.start(t, Math.random() * 0.5); n.stop(t + 0.03);
+    },
+    paso(K, B, t) {
+      const c = K.c;
+      const n = c.createBufferSource(); n.buffer = ruido(c, 'blanco'); n.loop = true;
+      const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.9;
+      bp.frequency.setValueAtTime(500, t); bp.frequency.exponentialRampToValueAtTime(2200, t + 0.16);
+      const g = c.createGain(); env(g.gain, t, 0.04, 0.15, 0.2); n.connect(bp); bp.connect(g); g.connect(B.in); n.start(t); n.stop(t + 0.3);
+      const os = c.createOscillator(); os.frequency.setValueAtTime(180, t); os.frequency.exponentialRampToValueAtTime(110, t + 0.15);
+      const g2 = c.createGain(); env(g2.gain, t, 0.01, 0.1, 0.16); os.connect(g2); g2.connect(B.in); os.start(t); os.stop(t + 0.2);
+    },
+    encender(K, B, t) {
+      const c = K.c;
+      const n = c.createBufferSource(); n.buffer = ruido(c, 'blanco'); n.loop = true;
+      const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.7;
+      lp.frequency.setValueAtTime(250, t); lp.frequency.exponentialRampToValueAtTime(2600, t + 0.28); lp.frequency.exponentialRampToValueAtTime(600, t + 0.9);
+      const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.2, t + 0.22); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.95);
+      n.connect(lp); lp.connect(g); g.connect(B.in); n.start(t); n.stop(t + 1);
+      for (let i = 0; i < 5; i++) viejo.chasquido(K, B, t + 0.12 + Math.random() * 0.55, 0.4 + Math.random() * 0.5);
+    },
+    nota(K, B, t, f, pico, caida, tipo) {
+      const c = K.c, g = c.createGain(); env(g.gain, t, 0.006, pico, caida); g.connect(B.in);
+      const o1 = c.createOscillator(); o1.type = tipo || 'sine'; o1.frequency.value = f; o1.connect(g);
+      const o2 = c.createOscillator(); o2.frequency.value = f * 2; const g2 = c.createGain(); g2.gain.value = 0.16; o2.connect(g2); g2.connect(g);
+      o1.start(t); o2.start(t); o1.stop(t + caida + 0.05); o2.stop(t + caida + 0.05);
+    },
+    ok(K, B, t) { viejo.nota(K, B, t, 659.25, 0.12, 0.35); viejo.nota(K, B, t + 0.09, 987.77, 0.1, 0.5); },
+    aviso(K, B, t) { viejo.nota(K, B, t, 392, 0.11, 0.25, 'triangle'); viejo.nota(K, B, t + 0.12, 311.13, 0.11, 0.35, 'triangle'); },
+    chasquido(K, B, t, fuerza) {
+      const c = K.c, n = c.createBufferSource(); n.buffer = ruido(c, 'blanco');
+      const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1400 + Math.random() * 4200; bp.Q.value = 0.8 + Math.random() * 2;
+      const g = c.createGain(); const d = 0.004 + Math.random() * 0.022; env(g.gain, t, 0.0008, 0.04 + fuerza * 0.3, d);
+      n.connect(bp); bp.connect(g); g.connect(B.in); n.start(t, Math.random() * 0.9); n.stop(t + d + 0.02);
+    },
+  };
+  const EVENTOS = [['pulsar', 'Pulsar un botón'], ['pestana', 'Cambiar de pestaña'], ['encender', 'Interruptor: encender'], ['apagar', 'Interruptor: apagar'],
+    ['pantalla', 'Pasar de pantalla'], ['principal', 'Comenzar / Generar'], ['guardado', 'Guardado'], ['error', 'Algo falló'], ['terminado', 'Vídeo terminado']];
+
+  // Igualación medida (pico en dBFS con el volumen de serie): botones -21, pantalla -24,
+  // guardado/error -18, principal y terminado -14. La rellena la calibración.
+  const AJUSTE = {"brasa": {"pulsar": 0.0684, "pestana": 0.0638, "encender": 0.0537, "apagar": 0.0569, "pantalla": 0.2455, "principal": 0.066, "guardado": 0.0385, "error": 0.0407, "terminado": 0.0363}, "cristal": {"pulsar": 0.0912, "pestana": 0.0813, "encender": 0.0412, "apagar": 0.0398, "pantalla": 0.2484, "principal": 0.0355, "guardado": 0.0343, "error": 0.032, "terminado": 0.0398}, "seda": {"pulsar": 0.1023, "pestana": 0.0776, "encender": 0.0989, "apagar": 0.0932, "pantalla": 0.2512, "principal": 0.1135, "guardado": 0.0617, "error": 0.0768, "terminado": 0.0397}, "actual": {"pulsar": 0.2818, "pestana": 0.2114, "encender": 0.2631, "apagar": 0.2483, "pantalla": 0.3589, "principal": 0.6839, "guardado": 0.3311, "error": 0.3467, "terminado": 0.4169}};
+
+  function toca(K, familia, evento, t, k) {
+    const F = FAMILIAS[familia]; if (!F || !F[evento]) return;
+    const a = (AJUSTE[familia] && AJUSTE[familia][evento]) || 1;
+    F[evento](K, sub(K, K.ef, a * (k == null ? 1 : k)), t);
+  }
+
+  // ───────── ambiente ─────────
+  const ACORDES = [
+    [73.42, 146.83, 220, 329.63, 369.99],   // Re maj9
+    [61.74, 123.47, 185, 277.18, 293.66],   // Si m9
+    [49, 98, 146.83, 220, 369.99],          // Sol maj9
+    [55, 110, 164.81, 246.94, 329.63],      // La sus2
+  ];
+  const DESTELLOS = [N.D5, N.E5, N.Fs5, N.A5, N.B5, N.D6];
+  const AJ_AMB = {"hoguera": 0.0776, "calma": 0.0437, "mezcla": 0.0519, "actual": 0.0741};
+
+  function ambiente(K, tipo, t0) {
+    const c = K.c, B = K.amb, k = AJ_AMB[tipo] || 1;
+    const V = { tipo, vivo: true, nodos: [], acordes: [], i: 0 };
+    const fade = (dest) => { const g = c.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.setTargetAtTime(k, t0, 1.5); g.connect(dest); return g; };
+    V.B = { in: fade(B.in), sala: fade(B.sala), cat: fade(B.cat) };
+    V.fades = [V.B.in, V.B.sala, V.B.cat];
+    const inicia = (x) => { x.start(t0); V.nodos.push(x); return x; };
+    const lfo = (f, prof, dest) => { const o = inicia(c.createOscillator()); o.frequency.value = f; const g = c.createGain(); g.gain.value = prof; o.connect(g); g.connect(dest); };
+    if (tipo === 'actual') {
+      const m = inicia(c.createBufferSource()); m.buffer = ruido(c, 'marron'); m.loop = true;
+      const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420;
+      const g = c.createGain(); g.gain.value = 0.5; m.connect(lp); lp.connect(g); g.connect(V.B.in);
+      lfo(0.11, 0.16, g.gain);
+      V.viejo = true; V.prox = t0 + 0.3;
+      return V;
+    }
+    V.hoguera = tipo === 'hoguera' || tipo === 'mezcla';
+    V.calma = tipo === 'calma' || tipo === 'mezcla';
+    const nh = tipo === 'mezcla' ? 0.75 : 1, nc = tipo === 'mezcla' ? 0.6 : 1;
+    V.nh = nh; V.nc = nc;
+    if (V.hoguera) {
+      // rugido: ruido marrón muy grave que respira con dos ondas lentas
+      const r = inicia(c.createBufferSource()); r.buffer = ruido(c, 'marron'); r.loop = true;
+      const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 320;
+      const g = c.createGain(); g.gain.value = 0.5 * nh; r.connect(lp); lp.connect(g); g.connect(V.B.in);
+      lfo(0.071, 0.12 * nh, g.gain); lfo(0.19, 0.07 * nh, g.gain);
+      // cuerpo: aire en medios que parpadea
+      const b = inicia(c.createBufferSource()); b.buffer = ruido(c, 'rosa'); b.loop = true;
+      const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 650; bp.Q.value = 0.6;
+      const gb = c.createGain(); gb.gain.value = 0.05 * nh; b.connect(bp); bp.connect(gb); gb.connect(V.B.in);
+      const sb = c.createGain(); sb.gain.value = 0.1; gb.connect(sb); sb.connect(V.B.sala);
+      lfo(0.6, 0.02 * nh, gb.gain);
+      // siseo agudo, apenas
+      const h = inicia(c.createBufferSource()); h.buffer = ruido(c, 'blanco'); h.loop = true;
+      const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 5000;
+      const gh = c.createGain(); gh.gain.value = 0.012 * nh; h.connect(hp); hp.connect(gh); gh.connect(V.B.in);
+      V.proxChisp = t0 + 0.4;
+    }
+    if (V.calma) {
+      V.lp = c.createBiquadFilter(); V.lp.type = 'lowpass'; V.lp.frequency.value = 950; V.lp.Q.value = 0.35;
+      lfo(0.031, 300, V.lp.frequency);
+      V.pad = via(K, V.B, { nivel: nc, cat: 0.6 });
+      V.lp.connect(V.pad);
+      V.proxAcorde = t0; V.proxDest = t0 + azar(4, 8);
+    }
+    return V;
+  }
+  function acorde(K, V, t) {
+    const c = K.c, notas = ACORDES[V.i++ % ACORDES.length];
+    const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.setTargetAtTime(1, t, 2.4); g.connect(V.lp);
+    const os = [];
+    notas.forEach((f, i) => {
+      const gv = c.createGain(); gv.gain.value = i === 0 ? 0.18 : i === 1 ? 0.12 : 0.085; gv.connect(g);
+      const ondas = i === 0 ? [['sine', 0]] : [['sawtooth', -7], ['sawtooth', 7]];
+      ondas.forEach(([tipo, det]) => {
+        const o = c.createOscillator(); o.type = tipo; o.frequency.value = f; o.detune.value = det + azar(-2, 2);
+        if (i > 0 && ondas.length > 1) { const p = c.createStereoPanner(); p.pan.value = det < 0 ? -0.35 : 0.35; o.connect(p); p.connect(gv); }
+        else o.connect(gv);
+        o.start(t); os.push(o);
+      });
+    });
+    const viejo = V.acordes[V.acordes.length - 1];
+    if (viejo) { viejo.g.gain.setTargetAtTime(0.0001, t, 3.2); viejo.os.forEach((o) => { try { o.stop(t + 16); } catch (e) { /* ya */ } }); }
+    V.acordes.push({ g, os });
+    if (V.acordes.length > 2) V.acordes.shift();
+  }
+  // Programa chasquidos, acordes y destellos hasta «hasta» (segundos del reloj de audio).
+  function programa(K, V, hasta) {
+    if (V.viejo) {
+      while (V.prox < hasta) {
+        const raf = Math.random() < 0.18 ? 2 + ((Math.random() * 4) | 0) : 1;
+        let t = V.prox;
+        for (let i = 0; i < raf; i++) { viejo.chasquido(K, V.B, t, Math.random() * (raf > 1 ? 0.55 : 0.9)); t += 0.02 + Math.random() * 0.06; }
+        V.prox = t + 0.06 + (-Math.log(1 - Math.random()) * 0.32);
+      }
+      return;
+    }
+    if (V.hoguera) {
+      while (V.proxChisp < hasta) {
+        const t = V.proxChisp, r = Math.random(), nh = V.nh;
+        if (r < 0.62) {                                   // racimo de chispitas
+          let tt = t; const n = 2 + ((Math.random() * 6) | 0);
+          for (let i = 0; i < n; i++) { chispa(K, V.B, tt, azar(0.04, 0.14) * nh); tt += azar(0.008, 0.03); }
+        } else if (r < 0.95) {                            // chasquido de leña
+          chispa(K, V.B, t, azar(0.12, 0.3) * nh, { tipo: 'bandpass', f: azar(1200, 3200), q: azar(2, 5), d: azar(0.006, 0.018), sala: 0.15 });
+        } else estallido(K, V.B, t, 0.3 * nh);           // estallido
+        const actividad = 0.7 + 0.3 * Math.sin(t * 0.05);
+        V.proxChisp = t + (-Math.log(1 - Math.random()) * 0.28) / actividad;
+      }
+    }
+    if (V.calma) {
+      while (V.proxAcorde < hasta) { acorde(K, V, V.proxAcorde); V.proxAcorde += 12; }
+      while (V.proxDest < hasta) {
+        campana(K, V.B, V.proxDest, DESTELLOS[(Math.random() * DESTELLOS.length) | 0], 0.035 * V.nc, 2.8, { indice: 0.5, sala: 0, cat: 0.9, pan: azar(-0.6, 0.6) });
+        V.proxDest += azar(3.5, 9);
+      }
+    }
+  }
+  function para(K, V, t, suave) {
+    V.vivo = false;
+    V.fades.forEach((g) => { g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), t); g.gain.setTargetAtTime(0.0001, t, suave ? 0.8 : 0.1); });
+    const fin = t + (suave ? 5 : 1);
+    V.nodos.concat(...V.acordes.map((a) => a.os)).forEach((x) => { try { x.stop(fin); } catch (e) { /* ya */ } });
+  }
+
+  global.MotorSonido = { crea, toca, ambiente, programa, para, FAMILIAS, EVENTOS, AJUSTE, AJ_AMB };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const eur = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  // Animaciones: lo que diga el botón de la cabecera (guardado); si nunca se tocó, lo que pida el sistema
+  const reduce = document.documentElement.classList.contains('quieto');
+  let pausa = reduce, cortaEntrada = null;
+  if (!reduce && 'IntersectionObserver' in window) document.documentElement.classList.add('js');
+  const animado = document.documentElement.classList.contains('js');
+  let seed = 20261204;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  // Llama a fn la primera vez que el elemento se ve
+  const alVer = (el, fn, umbral) => {
+    if (!animado) { fn(); return; }
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); fn(); } }, { threshold: umbral || 0.25 });
+    io.observe(el);
+  };
+
+  // Mezcla real de un documental de 32 min (vídeo 46 %, imagen 33 %, IA 19 %, YouTube 2 %)
+  const SRC = [['vid', 'Vídeo real', 46], ['img', 'Imagen real', 33], ['ia', 'Imagen IA', 19], ['yt', 'YouTube', 2]];
+  const pick = () => { let r = rnd() * 100; for (const s of SRC) { if ((r -= s[2]) < 0) return s[0]; } return 'vid'; };
+  const MIN = 20, TOTAL = MIN * 0.05;
+
+  // Pista de vídeo: escenas que se encienden cuando las alcanza el montaje
+  const tv = $('t-v'), clips = [];
+  let x = 0;
+  while (x < 99.5) {
+    let w = 1.3 + rnd() * 2.6; if (x + w > 100 || 100 - (x + w) < 1) w = 100 - x;
+    const t = clips.length === 1 ? 'yt' : pick();
+    const d = document.createElement('div');
+    d.className = 'clip on'; d.style.left = x + '%'; d.style.width = 'calc(' + w + '% - 2px)'; d.style.setProperty('--c', 'var(--' + t + ')');
+    tv.appendChild(d); clips.push([x, d, t]); x += w;
+  }
+  const tr = $('t-r'), rotC = [];
+  ['Rótulo', 'Dato', 'Mapa', 'Cita', 'Rótulo', 'Dato', 'Ficha', 'Rótulo', 'Cita'].forEach((txt, i) => {
+    const l = 3 + i * 10.6 + rnd() * 3, d = document.createElement('div');
+    d.className = 'clip r on'; d.style.left = l + '%'; d.style.width = (5 + rnd() * 2.5) + '%'; d.textContent = txt;
+    tr.appendChild(d); rotC.push([l, d]);
+  });
+  const todos = clips.concat(rotC).sort((a, b) => a[0] - b[0]);
+  $('leyenda').innerHTML = SRC.map(s => '<span><i style="--c:var(--' + s[0] + ')"></i>' + s[1] + '</span>').join('') + '<span>Mezcla de un documental real</span>';
+  $('ruler').innerHTML = [0, 5, 10, 15, 20].map(m => '<span class="num">' + m + ':00</span>').join('');
+
+  // Onda de la voz, dibujada al ancho real
+  const onda = $('onda');
+  const amp = Array.from({ length: 400 }, (_, i) => (0.25 + 0.75 * Math.abs(Math.sin(i * 0.37) * Math.sin(i * 0.071))) * (0.55 + rnd() * 0.45));
+  const dibuja = () => {
+    const W = onda.clientWidth, H = onda.clientHeight; if (!W) return;
+    const n = Math.max(40, Math.floor(W / 4)); let p = '';
+    for (let i = 0; i < n; i++) { const a = amp[Math.floor(i / n * amp.length)] * (H / 2 - 4); p += 'M' + (i * W / n + 1).toFixed(1) + ' ' + (H / 2 - a).toFixed(1) + 'v' + (2 * a).toFixed(1); }
+    onda.innerHTML = '<path d="' + p + '" stroke="#FF8A5C" stroke-width="2" stroke-linecap="round" opacity=".9"/>';
+  };
+  new ResizeObserver(dibuja).observe(onda);
+
+  // El cabezal recorre la línea de tiempo: cada escena se enciende al montarla y el gasto sube con ella
+  const NOMBRE = { vid: 'vídeo real', img: 'imagen real', ia: 'imagen IA', yt: 'clip de YouTube' };
+  const ph = $('ph'), fase = $('fase'), coste = $('coste'), costeTxt = $('coste-txt');
+  let antes = -1;
+  const pinta = p => {
+    ph.style.left = p + '%';
+    const hechas = clips.filter(c => c[0] <= p).length;
+    if (hechas !== antes || p >= 100) {
+      todos.forEach(c => c[1].classList.toggle('on', c[0] <= p));
+      if (p >= 100) { fase.innerHTML = 'Proyecto de CapCut listo<span>' + clips.length + ' escenas · documental de ' + MIN + ' min</span>'; costeTxt.textContent = 'gastado en APIs'; }
+      else { const c = clips[Math.max(0, hechas - 1)]; fase.innerHTML = 'Montando la escena ' + Math.max(1, hechas) + ' de ' + clips.length + '<span>' + NOMBRE[c[2]] + ' · documental de ' + MIN + ' min</span>'; costeTxt.textContent = 'gastado hasta ahora'; }
+      antes = hechas;
+    }
+    coste.textContent = eur.format(TOTAL * Math.min(p, 100) / 100);
+  };
+  if (reduce) pinta(100);
+  else {
+    const DUR = 15000, PAUSA = 3000, t0 = performance.now();
+    const paso = now => { pinta(Math.min(100, ((now - t0) % (DUR + PAUSA)) / DUR * 100)); requestAnimationFrame(paso); };
+    requestAnimationFrame(paso);
+  }
+
+  // Chispas por toda la página: suben solas y se avivan al hacer scroll
+  const ch = $('chispas');
+  if (!reduce && ch.getContext) {
+    const cx = ch.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1);
+    let W = 0, H = 0, empuje = 0, ultY = scrollY;
+    const ps = [];
+    const nueva = enPantalla => ({ x: Math.random() * W, y: enPantalla ? Math.random() * H : H + 8 + Math.random() * 40, vx: (Math.random() - 0.5) * 0.35, vy: -(0.35 + Math.random() * 1.05), r: 0.6 + Math.random() * 1.7, vida: 0, max: 240 + Math.random() * 420, s: Math.random() * 6.283 });
+    const ajusta = () => {
+      W = innerWidth; H = innerHeight; ch.width = W * dpr; ch.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = W < 700 ? 26 : 50; while (ps.length < n) ps.push(nueva(true)); ps.length = n;
+    };
+    ajusta(); addEventListener('resize', ajusta);
+    // Ráfaga de chispas desde abajo (la usan la pantalla de gracias y la entrada)
+    ch.aviva = n => {
+      for (let i = 0; i < n; i++) {
+        const p = nueva(false);
+        p.y = H + Math.random() * 120; p.vy = -(2.2 + Math.random() * 4.6); p.vx = (Math.random() - 0.5) * 1.6;
+        p.r = 0.8 + Math.random() * 2.2; p.max = 140 + Math.random() * 200; p.extra = true;
+        ps.push(p);
+      }
+    };
+    // Chispas que saltan desde un punto (un clic, el ratón)
+    ch.enPunto = (x, y, n, f) => {
+      if (ps.length > 420) return;
+      for (let i = 0; i < n; i++) {
+        const p = nueva(false), a = Math.random() * 6.283, v = (0.6 + Math.random() * 2.4) * f;
+        p.x = x; p.y = y; p.vx = Math.cos(a) * v * 0.8; p.vy = -Math.abs(Math.sin(a) * v) - 0.4 * f - 0.3;
+        p.r = 0.6 + Math.random() * 1.6; p.max = 40 + Math.random() * (60 + 80 * f); p.vida = 18; p.extra = true;
+        ps.push(p);
+      }
+    };
+    addEventListener('scroll', () => { const d = scrollY - ultY; ultY = scrollY; empuje = Math.max(-16, Math.min(16, empuje + d * 0.06)); }, { passive: true });
+    const vuela = t => {
+      if (!document.hidden && !pausa) {
+        cx.clearRect(0, 0, W, H); cx.globalCompositeOperation = 'lighter'; empuje *= 0.92;
+        for (let i = 0; i < ps.length; i++) {
+          const p = ps[i];
+          p.vida++;
+          const dy = p.vy - empuje * 0.55, dx = p.vx + Math.sin(t / 900 + p.s) * 0.28;
+          p.x += dx; p.y += dy;
+          if (p.y < -20 || p.y > H + 60 || p.vida > p.max) { if (p.extra) { ps.splice(i--, 1); continue; } ps[i] = nueva(false); continue; }
+          const a = Math.min(1, p.vida / 30) * Math.max(0, 1 - p.vida / p.max) * (0.55 + 0.45 * Math.sin(t / 110 + p.s * 3));
+          cx.strokeStyle = 'rgba(255,' + (80 + (p.r * 45 | 0)) + ',30,' + (a * 0.75).toFixed(3) + ')';
+          const cola = Math.min(7, 11 / (Math.hypot(dx, dy) + 0.01));
+          cx.lineWidth = p.r; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(p.x - dx * cola, p.y - dy * cola); cx.stroke();
+          cx.fillStyle = 'rgba(255,214,150,' + a.toFixed(3) + ')'; cx.beginPath(); cx.arc(p.x, p.y, p.r * 0.9, 0, 6.283); cx.fill();
+        }
+      }
+      requestAnimationFrame(vuela);
+    };
+    requestAnimationFrame(vuela);
+  }
+
+  // Aparecen al llegar
+  if (animado) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('.r').forEach(el => io.observe(el));
+  }
+
+  // La mecha de los ocho pasos: cada punto prende cuando le llega la chispa
+  const ruta = $('ruta'), pasos = [...ruta.querySelectorAll('.paso')];
+  alVer(ruta, () => {
+    ruta.classList.add('arde');
+    pasos.forEach((p, i) => setTimeout(() => p.classList.add('on'), animado ? 3600 * i / pasos.length + 60 : 0));
+  }, 0.4);
+
+  // Motores: se enciende el elegido; va pasando solo hasta que eliges uno
+  const MOT = ['Gemini', 'OpenAI', 'Claude'];
+  const sel = $('motores-sel'), botones = [...sel.querySelectorAll('.motor')], dice = $('motor-dice');
+  const elige = b => {
+    botones.forEach(x => { const on = x === b; x.setAttribute('aria-pressed', on); x.querySelector('.est').textContent = on ? 'Motor elegido' : ''; });
+    const m = b.dataset.m, otros = MOT.filter(o => o !== m);
+    dice.innerHTML = 'Con <b>' + m + '</b> elegido, cada imagen la mira y la elige ' + m + '. ' + otros.join(' y ') + ' no reciben ninguna llamada para elegir imágenes.';
+  };
+  let solo = animado, quieto = false, iMot = 0, verMot = false;
+  sel.addEventListener('click', e => { const b = e.target.closest('.motor'); if (!b) return; solo = false; elige(b); });
+  sel.addEventListener('pointerenter', () => { quieto = true; }); sel.addEventListener('pointerleave', () => { quieto = false; });
+  sel.addEventListener('focusin', () => { quieto = true; }); sel.addEventListener('focusout', () => { quieto = false; });
+  if (animado) new IntersectionObserver(es => { verMot = es[0].isIntersecting; }, { threshold: 0.5 }).observe(sel);
+  setInterval(() => { if (!solo || quieto || !verMot || document.hidden) return; iMot = (iMot + 1) % botones.length; elige(botones[iMot]); }, 2400);
+
+  // Rejilla de 100 escenas con la mezcla real: prende en desorden, como el fuego
+  const rej = $('rejilla');
+  rej.innerHTML = SRC.map(s => ('<i style="--c:var(--' + s[0] + ')"></i>').repeat(s[2])).join('');
+  const orden = [...rej.children].map((el, i) => [el, rnd()]).sort((a, b) => a[1] - b[1]);
+  orden.forEach(([el], k) => el.style.setProperty('--d', (k * 0.014).toFixed(3) + 's'));
+  const cuenta = $('cuenta');
+  cuenta.innerHTML = SRC.map(s => '<div style="--c:var(--' + s[0] + ')"><div class="num" data-v="' + s[2] + '">' + s[2] + ' %</div><p>' + s[1] + '</p></div>').join('');
+  alVer(rej, () => {
+    rej.classList.add('arde');
+    if (!animado) return;
+    const nums = [...cuenta.querySelectorAll('.num')], t0 = performance.now();
+    const sube = now => { const k = Math.min(1, (now - t0) / 1500), e = 1 - Math.pow(1 - k, 3); nums.forEach(n => { n.textContent = Math.round(+n.dataset.v * e) + ' %'; }); if (k < 1) requestAnimationFrame(sube); };
+    requestAnimationFrame(sube);
+  }, 0.35);
+
+  // Cono de luz sobre los planes
+  const lamp = $('lampara');
+  alVer($('planes'), () => lamp.classList.add('on'), 0.2);
+
+  // Pruebas reales
+  const PR = [['Biografía deportiva', 27, '40 min', 0.43], ['Biografía deportiva, otra versión', 27, '50 min', 0.42], ['Biografía deportiva con 42 imágenes IA', 27, '52 min', 0.92], ['Caso criminal, evergreen', 32, '1 h 59 min', 1.71]];
+  $('pruebas').innerHTML = PR.map(r => {
+    const pm = r[3] / r[1];
+    const txt = pm.toLocaleString('es-ES', { minimumFractionDigits: 3, maximumFractionDigits: 3 }) + ' €/min';
+    return '<div class="pr"><span>' + r[0] + '</span><span class="num">' + r[1] + ' min</span><span class="num g">' + r[2] + '</span><span class="num">' + eur.format(r[3]) + '</span><span class="bw"><span class="b"><i style="width:' + (pm / 0.07 * 100).toFixed(1) + '%"></i></span><em class="num">' + txt + '</em></span></div>';
+  }).join('');
+
+  // Calculadora
+  const NOTAS = { '0.02': '≈ 0,02 € por minuto, como las biografías de 27 minutos de las pruebas.', '0.05': '≈ 0,05 € por minuto, como el documental de 32 minutos de las pruebas.', '0.07': '≈ 0,07 € por minuto, como los vídeos cortos de 4 minutos de las pruebas.' };
+  const rango = el => el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%');
+  // Cuenta por volumen: cada ordenador lleva «c» canales; Individual trabaja con 1 ordenador y Estudio
+  // con 3 a la vez. Cada canal sube un vídeo al día (30 al mes) o día sí, día no (15), y la licencia se
+  // reparte entre todos los vídeos del mes. Al mismo ritmo por ordenador, Estudio sale más barato por
+  // vídeo (41,67 € por ordenador en vez de 50 €).
+  const PCS = { 50: 1, 125: 3 };
+  const st = { rate: 0.05, lic: 50, ritmo: 30 };
+  const porVideo = (lic, c) => lic / (c * PCS[lic] * st.ritmo) + st.rate * +$('min').value;
+  const calcula = () => {
+    const m = +$('min').value, c = +$('can').value, pcs = PCS[st.lic], canales = c * pcs, n = canales * st.ritmo, api = st.rate * m, licV = st.lic / n, tot = api + licV;
+    rango($('min')); rango($('can'));
+    $('min-v').textContent = m + ' min'; $('can-v').textContent = c;
+    $('r-tot').textContent = eur.format(tot);
+    $('r-sub').textContent = 'por vídeo, con la licencia incluida · ' + (pcs === 1 ? c + (c === 1 ? ' canal, ' : ' canales, ') : canales + ' canales en 3 ordenadores, ') + n + ' vídeos al mes';
+    $('lic-n').textContent = pcs === 1 ? 'Individual: un ordenador trabajando.' : 'Estudio: 3 ordenadores trabajando a la vez, cada uno con sus canales.';
+    $('f-api').textContent = eur.format(api);
+    $('f-lic-l').textContent = 'Licencia ' + (st.lic === 50 ? 'Individual' : 'Estudio') + ', repartida';
+    $('f-licv').textContent = eur.format(licV);
+    $('f-mes-l').textContent = 'Al mes, todo junto (' + n + ' vídeos)'; $('f-mes').textContent = eur.format(st.lic + api * n);
+    $('b-lic').style.width = (licV / tot * 100) + '%'; $('b-api').style.width = (api / tot * 100) + '%';
+    const pl = Math.round(licV / tot * 100);
+    $('b-txt').textContent = 'Por vídeo: licencia ' + eur.format(licV) + ' (' + pl + ' %) y APIs ' + eur.format(api) + ' (' + (100 - pl) + ' %).';
+    $('f-fus').textContent = 'Si un vídeo se dispara, el fusible corta el gasto en ' + eur.format(0.15 * m) + '. Sin contar la voz si la genera una IA (con tu voz grabada no cuesta) ni las miniaturas (hasta 0,07 $ cada una).';
+    // Individual frente a Estudio, con los mismos canales en cada ordenador
+    const filas = [['Individual', 50], ['Estudio', 125]].map(([nom, l]) => [nom, l, porVideo(l, c)]);
+    const max = Math.max(filas[0][2], filas[1][2]);
+    $('escala').innerHTML = '<h4>Por vídeo, con ' + c + (c === 1 ? ' canal' : ' canales') + ' en cada ordenador</h4>' + filas.map(([nom, l, v]) => '<div class="esc' + (l === st.lic ? ' yo' : '') + '"><span>' + nom + '</span><span class="b"><i style="width:' + (v / max * 100).toFixed(1) + '%"></i></span><span class="num">' + eur.format(v) + '</span></div>').join('') + '<p class="nota" style="margin-top:2px">Con Estudio, cada ordenador sale a 41,67 € al mes en vez de 50 €: a más volumen, cada vídeo más barato.</p>';
+  };
+  const grupo = (id, fn) => $(id).addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    $(id).querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); fn(b);
+  });
+  grupo('perfil', b => { st.rate = +b.dataset.r; $('perfil-n').textContent = NOTAS[b.dataset.r]; calcula(); });
+  grupo('lic', b => { st.lic = +b.dataset.l; calcula(); });
+  grupo('ritmo', b => { st.ritmo = +b.dataset.v; calcula(); });
+  $('min').addEventListener('input', calcula); $('can').addEventListener('input', calcula);
+  calcula();
+
+  // Mensual o anual
+  grupo('periodo', b => {
+    const k = b.dataset.p;
+    document.querySelectorAll('.plan [data-m]').forEach(e => { const v = e.dataset[k]; e.textContent = e.classList.contains('num') ? v + ' €' : v; });
+  });
+
+  // Carril de capturas
+  const carril = $('carril');
+  const mueve = d => { const f = carril.querySelector('figure'); carril.scrollBy({ left: d * (f.clientWidth + 18), behavior: reduce ? 'auto' : 'smooth' }); };
+  $('prev').addEventListener('click', () => mueve(-1)); $('next').addEventListener('click', () => mueve(1));
+  carril.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); mueve(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); mueve(-1); } });
+
+  // Fuego: el de REOR (aplicacion/ui_nueva/fuego_webgl.js, escrito para REOR; test_fuego_v332 exige que
+  // lo de entre FUEGO-INICIO y FUEGO-FIN sea idéntico), con los colores de la web y calor bajo el ratón.
+  // Media resolución y en pausa cuando no se ve o con las animaciones apagadas.
+// FUEGO-INICIO
+(function (raiz) {
+  'use strict';
+  const FS = [
+    'precision mediump float;',
+    'uniform vec2 uRes; uniform float uT; uniform vec2 uPtr;',
+    'uniform vec3 uHondo; uniform vec3 uMedio; uniform vec3 uVivo;',
+    'uniform float uAlto; uniform float uInclina; uniform float uCalor;',
+    'vec2 gradiente(vec2 c) { float a = 6.2831853 * fract(sin(dot(c, vec2(41.37, 289.13))) * 23421.631); return vec2(cos(a), sin(a)); }',
+    'float ruido(vec2 p) {',
+    '  vec2 i = floor(p); vec2 f = fract(p);',
+    '  vec2 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);',
+    '  float a = dot(gradiente(i), f);',
+    '  float b = dot(gradiente(i + vec2(1.0, 0.0)), f - vec2(1.0, 0.0));',
+    '  float c = dot(gradiente(i + vec2(0.0, 1.0)), f - vec2(0.0, 1.0));',
+    '  float d = dot(gradiente(i + vec2(1.0, 1.0)), f - vec2(1.0, 1.0));',
+    '  return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);',
+    '}',
+    'float turbulencia(vec2 p) {',
+    '  float s = 0.0; float w = 0.6;',
+    '  for (int k = 0; k < 4; k++) { s += w * abs(ruido(p)); p = p * 2.07 + vec2(3.1, -1.7); w *= 0.5; }',
+    '  return s;',
+    '}',
+    'void main() {',
+    '  vec2 uv = gl_FragCoord.xy / uRes;',
+    '  float asp = uRes.x / max(uRes.y, 1.0); float x = uv.x * asp; float t = uT;',
+    // cada lengua tiene su altura, que cambia despacio a lo largo de la base: entre lengua y lengua, hueco
+    '  float xs = x + 0.16 * uv.y * ruido(vec2(uv.y * 3.0 - t * 1.6, x * 2.0));',
+    '  float n1 = 1.0 - abs(ruido(vec2(xs * 1.6, t * 0.42))) * 2.3;',
+    '  float n2 = 1.0 - abs(ruido(vec2(xs * 3.9 + 7.0, t * 0.85))) * 2.3;',
+    '  float lengua = 0.2 + 1.2 * pow(clamp(0.62 * n1 + 0.38 * n2, 0.0, 1.0), 1.6);',
+    '  float alto = uAlto * mix(1.0 - uInclina * 0.5, 1.0, uv.x) * lengua;',
+    // el aire caliente sube: el ruido corre hacia arriba, se ondula y se rompe en jirones
+    '  vec2 p = vec2(x * 3.0, uv.y * 2.6 - t * 1.4);',
+    '  p.x += 0.55 * ruido(vec2(uv.y * 2.2 - t * 0.7, x * 0.9 + t * 0.1));',
+    '  float tu = turbulencia(p);',
+    '  float h = uv.y / max(alto, 0.02);',
+    '  float vetas = abs(ruido(vec2(x * 7.5, uv.y * 3.2 - t * 2.3)));',
+    '  float temp = 0.9 + 0.12 * lengua - 0.5 * h - 0.55 * h * h - tu * (0.22 + 1.05 * h) - vetas * 0.3 * (0.25 + h);',
+    // el puntero calienta lo que tiene cerca
+    '  temp += 0.3 * exp(-length((uv - uPtr) * vec2(asp, 1.0)) * 7.0) * (1.0 - 0.5 * clamp(h, 0.0, 1.0));',
+    '  temp = clamp(temp * uCalor, 0.0, 1.25);',
+    '  vec3 col = mix(uHondo, uMedio, smoothstep(0.06, 0.45, temp));',
+    '  col = mix(col, uVivo, smoothstep(0.52, 0.95, temp));',
+    '  col = mix(col, vec3(1.0, 0.95, 0.84), smoothstep(0.95, 1.2, temp) * 0.6);',
+    '  float a = smoothstep(0.01, 0.24, temp);',
+    // si al avivarse llega arriba del lienzo, se desvanece en vez de cortarse en seco
+    '  a *= 1.0 - smoothstep(0.8, 1.0, uv.y);',
+    '  gl_FragColor = vec4(col * a, a);',
+    '}',
+  ].join('\n');
+
+  const rgb = (c) => {
+    const s = String(c || '').trim();
+    if (/^\d+\s*,\s*\d+\s*,\s*\d+$/.test(s)) return s.split(',').map((v) => Math.min(255, +v) / 255);
+    const n = parseInt(s.replace('#', ''), 16) || 0;
+    return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255];
+  };
+  // sube de golpe por encima de su altura y se asienta
+  const subida = (k, pico) => {
+    if (k < 0.4) { const e = 1 - Math.pow(1 - k / 0.4, 3); return 0.05 + (pico - 0.05) * e; }
+    const s = (k - 0.4) / 0.6;
+    return pico - (pico - 1) * (s < 0.5 ? 2 * s * s : 1 - Math.pow(2 - 2 * s, 2) / 2);
+  };
+
+  function enciende(cv, opciones) {
+    const o = Object.assign({ altura: 0.8, alturaVertical: 0, inclina: 0, calor: 1, desfase: 0,
+      colores: ['#9E0E00', '#E8340F', '#FFB547'], subida: 3200, pico: 1.7, fps: 60, escala: 0.5,
+      quieto: false, activo: null }, opciones || {});
+    let gl = null;
+    try { gl = cv && cv.getContext && cv.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: 'low-power' }); } catch (e) { gl = null; }
+    if (!gl) return null;
+    const sombreador = (tipo, src) => { const s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
+    const vs = sombreador(gl.VERTEX_SHADER, 'attribute vec2 v; void main() { gl_Position = vec4(v, 0.0, 1.0); }');
+    const fs = sombreador(gl.FRAGMENT_SHADER, FS);
+    if (!vs || !fs) return null;
+    const pr = gl.createProgram();
+    gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);   // un triángulo que tapa todo
+    const lv = gl.getAttribLocation(pr, 'v');
+    gl.enableVertexAttribArray(lv); gl.vertexAttribPointer(lv, 2, gl.FLOAT, false, 0, 0);
+    const U = {};
+    ['uRes', 'uT', 'uPtr', 'uHondo', 'uMedio', 'uVivo', 'uAlto', 'uInclina', 'uCalor'].forEach((n) => { U[n] = gl.getUniformLocation(pr, n); });
+    const ponColores = (c) => { gl.uniform3fv(U.uHondo, rgb(c[0])); gl.uniform3fv(U.uMedio, rgb(c[1])); gl.uniform3fv(U.uVivo, rgb(c[2])); };
+    ponColores(o.colores);
+
+    let ptr = [-9, -9], desde = -1, vivo = true, raf = 0, ultimo = 0;
+    const t0 = performance.now() - o.desfase * 1000;
+    const mide = () => {
+      const k = Math.min(1, window.devicePixelRatio || 1) * o.escala;
+      const w = Math.max(1, Math.floor(cv.clientWidth * k)), h = Math.max(1, Math.floor(cv.clientHeight * k));
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      gl.viewport(0, 0, cv.width, cv.height);
+      return cv.clientWidth < cv.clientHeight;
+    };
+    const pinta = (ahora) => {
+      if (!vivo) return;
+      const vertical = mide();
+      let m = 1;
+      if (desde >= 0) { const k = (ahora - desde) / o.subida; if (k >= 1) desde = -1; else m = subida(Math.max(0, k), o.pico); }
+      gl.uniform1f(U.uAlto, (vertical && o.alturaVertical ? o.alturaVertical : o.altura) * m);
+      gl.uniform1f(U.uInclina, vertical ? 0 : o.inclina);
+      gl.uniform1f(U.uCalor, o.calor * (0.84 + 0.16 * Math.min(1, m)));
+      gl.uniform2f(U.uRes, cv.width, cv.height);
+      gl.uniform1f(U.uT, o.quieto ? 11 + o.desfase : (ahora - t0) / 1000);
+      gl.uniform2f(U.uPtr, ptr[0], ptr[1]);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+    const paso = (ahora) => {
+      if (!vivo) return;
+      raf = requestAnimationFrame(paso);
+      if (o.quieto || document.hidden || !cv.clientWidth || (o.activo && !o.activo())) return;
+      if (ahora - ultimo < 1000 / o.fps - 2) return;
+      ultimo = ahora;
+      pinta(ahora);
+    };
+    const raton = (e) => {
+      const r = cv.getBoundingClientRect();
+      if (r.width) ptr = [(e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height];
+    };
+    const fuera = () => { ptr = [-9, -9]; };
+    window.addEventListener('pointermove', raton, { passive: true });
+    document.documentElement.addEventListener('pointerleave', fuera);
+    const ro = window.ResizeObserver ? new ResizeObserver(() => { if (o.quieto) pinta(performance.now()); }) : null;
+    if (ro) ro.observe(cv);
+    cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); vivo = false; cancelAnimationFrame(raf); });
+    if (o.quieto) pinta(performance.now()); else raf = requestAnimationFrame(paso);
+
+    return {
+      aviva() { if (!o.quieto) desde = performance.now(); },
+      colores(c) { ponColores(c); if (o.quieto) pinta(performance.now()); },
+      cambia(n) { Object.assign(o, n || {}); if (o.quieto) pinta(performance.now()); },
+      quita() {
+        vivo = false; cancelAnimationFrame(raf);
+        window.removeEventListener('pointermove', raton);
+        document.documentElement.removeEventListener('pointerleave', fuera);
+        if (ro) ro.disconnect();
+        try { const x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { /* ya está */ }
+      },
+    };
+  }
+
+  raiz.ReorFuego = { enciende };
+})(window);
+// FUEGO-FIN
+  const enciende = (cv, o) => {
+    let visible = true;
+    // «climb» es la altura que tenía el fuego anterior: este sube más con el mismo número
+    const m = ReorFuego.enciende(cv, { altura: o.climb * 0.46, alturaVertical: o.climbV * 0.46, inclina: o.lean, calor: o.heat * 0.95, desfase: o.desfase,
+      subida: o.subida || 3400, pico: o.pico || 1.75, quieto: reduce, colores: ['#9E0E00', '#E8340F', '#FFB547'],
+      activo: () => visible && !pausa });
+    if (m && !reduce) new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(cv);
+    return m;
+  };
+  const fuegoHero = enciende($('fuego'), { climb: 0.9, climbV: 1.05, lean: 0.5, heat: 1.15, desfase: 0, subida: 3000, pico: 1.6 });
+  enciende($('fuego2'), { climb: 0.78, climbV: 0.7, lean: 0.15, heat: 1.05, desfase: 7 });
+
+  // Línea de lava bajo la cabecera: avanza con lo leído
+  {
+    const nav = document.querySelector('.nav'); let pend = false;
+    const prog = () => { pend = false; const max = document.documentElement.scrollHeight - innerHeight; nav.style.setProperty('--prog', max > 0 ? Math.min(1, scrollY / max).toFixed(4) : 0); };
+    addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(prog); } }, { passive: true });
+    addEventListener('resize', prog); prog();
+  }
+
+  // Entrada: las llamas suben de golpe, REOR prende de abajo arriba y vuela a la cabecera; luego arde el titular
+  {
+    const H = document.documentElement, marca = $('marca-grande'), saltar = $('saltar');
+    if (H.classList.contains('entrada')) {
+      try { sessionStorage.setItem('reor_entrada', '1'); } catch (e) {}
+      const ts = [], en = (ms, fn) => ts.push(setTimeout(fn, ms));
+      let hecho = false;
+      const fin = () => {
+        if (hecho) return; hecho = true; ts.forEach(clearTimeout);
+        H.classList.add('e-prende', 'e-vuela', 'e-nav', 'e-logo', 'e-texto');
+        setTimeout(() => H.classList.remove('entrada', 'e-prende', 'e-vuela', 'e-nav', 'e-logo', 'e-texto'), 1200);
+        ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(t => removeEventListener(t, salta, true));
+      };
+      const salta = e => { if (e.type === 'keydown' && (e.key === 'Tab' || e.key === 'Shift')) return; fin(); };
+      ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(t => addEventListener(t, salta, { capture: true, passive: true }));
+      saltar.addEventListener('click', fin);
+      cortaEntrada = fin;
+      if (scrollY > 80) fin();
+      else {
+        // Retrasos del titular, en cascada
+        [...document.querySelectorAll('.hero .top > div > *')].forEach((el, i) => el.style.setProperty('--e', (i * 0.14).toFixed(2) + 's'));
+        document.querySelectorAll('.hero .fig1').forEach((el, i) => el.style.setProperty('--e', (0.35 + i * 0.12).toFixed(2) + 's'));
+        document.querySelector('.demo .tl').style.setProperty('--e', '.6s');
+        en(120, () => { if (fuegoHero) fuegoHero.aviva(); });
+        en(380, () => H.classList.add('e-prende'));
+        en(650, () => { if (ch.aviva) ch.aviva(innerWidth < 700 ? 60 : 140); });
+        en(1350, () => { if (ch.aviva) ch.aviva(innerWidth < 700 ? 30 : 70); });
+        en(1750, () => {
+          // Vuela al «REOR» de la cabecera (FLIP: del centro de la pantalla al logo)
+          const b = document.querySelector('.logo b'), de = marca.getBoundingClientRect(), a = b.getBoundingClientRect();
+          const k = parseFloat(getComputedStyle(b).fontSize) / Math.max(1, parseFloat(getComputedStyle(marca).fontSize));
+          marca.style.transform = 'translate(-50%,-50%) translate(' + ((a.left + a.width / 2) - (de.left + de.width / 2)).toFixed(1) + 'px,' + ((a.top + a.height / 2) - (de.top + de.height / 2)).toFixed(1) + 'px) scale(' + k.toFixed(4) + ')';
+          H.classList.add('e-vuela');
+        });
+        en(1950, () => H.classList.add('e-nav'));
+        en(2350, () => H.classList.add('e-logo', 'e-texto'));
+        en(4200, fin);
+      }
+    }
+  }
+
+  // ── Sonido: efectos al pulsar y música de fondo (hoguera + acordes lentos), con el motor de la app.
+  // Apagado de serie: ningún navegador deja sonar nada antes de un clic, y una web que suena sola echa
+  // a la gente. Un clic en el altavoz lo enciende o lo apaga todo; se recuerda para la próxima visita.
+  const MS = window.MotorSonido, bSon = $('b-sonido'), bMov = $('b-mov');
+  const SON = { on: false, ctx: null, K: null, V: null, t: 0, ultimo: 0 };
+  try { SON.on = localStorage.getItem('reor_web_sonido') === 'si'; } catch (e) {}
+  const audio = () => {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC || !MS) return null;
+    if (!SON.ctx) { SON.ctx = new AC(); SON.K = MS.crea(SON.ctx); SON.K.ef.in.gain.value = 1; SON.K.amb.in.gain.value = 0.9; }
+    if (SON.ctx.state === 'suspended') SON.ctx.resume().catch(() => {});
+    return SON.ctx;
+  };
+  const toca = ev => {
+    if (!SON.on) return;
+    const ahora = performance.now(); if (ahora - SON.ultimo < 45) return; SON.ultimo = ahora;
+    const c = audio(); if (!c) return;
+    try { MS.toca(SON.K, 'brasa', ev, c.currentTime + 0.005); } catch (e) {}
+  };
+  const musica = quiere => {
+    if (quiere && !SON.V && !document.hidden) {
+      const c = audio(); if (!c) return;
+      SON.V = MS.ambiente(SON.K, 'mezcla', c.currentTime + 0.05);
+      MS.programa(SON.K, SON.V, c.currentTime + 1.2);
+      SON.t = setInterval(() => { if (SON.V) MS.programa(SON.K, SON.V, SON.ctx.currentTime + 1.2); }, 400);
+    } else if (!quiere && SON.V) { clearInterval(SON.t); MS.para(SON.K, SON.V, SON.ctx.currentTime, true); SON.V = null; }
+  };
+  const pintaSon = () => { bSon.setAttribute('aria-pressed', SON.on); bSon.title = SON.on ? 'Sonido y música: encendidos (clic para apagar)' : 'Sonido y música: apagados (clic para encender)'; };
+  bSon.addEventListener('click', () => {
+    SON.on = !SON.on; pintaSon();
+    try { localStorage.setItem('reor_web_sonido', SON.on ? 'si' : 'no'); } catch (e) {}
+    if (SON.on) { audio(); toca('encender'); musica(true); }
+    else { if (SON.ctx) try { MS.toca(SON.K, 'brasa', 'apagar', SON.ctx.currentTime + 0.005); } catch (e) {} musica(false); }
+  });
+  pintaSon();
+  // Si lo dejó encendido: arranca con el primer toque (antes de eso el navegador no deja sonar)
+  const despierta = () => {
+    removeEventListener('pointerdown', despierta, true); removeEventListener('keydown', despierta, true);
+    if (SON.on) { audio(); musica(true); }
+  };
+  addEventListener('pointerdown', despierta, true); addEventListener('keydown', despierta, true);
+  document.addEventListener('visibilitychange', () => { if (SON.on) musica(!document.hidden); });
+  // Qué suena: el botón principal y Descargar prenden la llama; ir a otra sección es un soplo; elegir, más ligero
+  document.addEventListener('click', e => {
+    const el = SON.on && e.target.closest && e.target.closest('a[href],button,label,.motor');
+    if (!el || el === bSon || el === bMov) return;
+    if (el.matches('.btn.p,[data-descarga]')) toca('principal');
+    else if (el.matches('a[href^="#"]')) toca('pantalla');
+    else if (el.matches('.motor,[aria-pressed],[role=tab],[role=radio],label')) toca('pestana');
+    else toca('pulsar');
+  }, true);
+  document.addEventListener('change', e => { if (e.target.matches && e.target.matches('input')) toca('pestana'); });
+
+  // ── Animaciones: un clic las apaga (todo quieto y a la vista) o las enciende. Se recuerda.
+  const pintaMov = () => { bMov.setAttribute('aria-pressed', !pausa); bMov.title = pausa ? 'Animaciones: apagadas (clic para encender)' : 'Animaciones: encendidas (clic para apagar)'; };
+  bMov.addEventListener('click', () => {
+    const quiere = pausa;
+    try { localStorage.setItem('reor_web_mov', quiere ? 'si' : 'no'); } catch (e) {}
+    toca(quiere ? 'encender' : 'apagar');
+    // La página arrancó quieta (sin fuego vivo ni chispas montadas): se vuelve a cargar ya con todo
+    if (quiere && reduce) { setTimeout(() => location.reload(), 120); return; }
+    pausa = !quiere;
+    if (pausa && cortaEntrada) cortaEntrada();
+    document.documentElement.classList.toggle('quieto', pausa);
+    pintaMov();
+  });
+  pintaMov();
+
+  // ── Titulares: cada palabra prende al llegar (las palabras en llamas van juntas)
+  if (animado) {
+    const parte = (nodo, cta) => {
+      [...nodo.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(t => {
+            if (!t) return;
+            if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(t)); return; }
+            const sp = document.createElement('span'); sp.className = 'pal'; sp.style.setProperty('--i', cta.n++); sp.textContent = t; frag.appendChild(sp);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1 && n.classList.contains('llamas')) {
+          const w = document.createElement('span'); w.className = 'pal'; w.style.setProperty('--i', cta.n++); n.replaceWith(w); w.appendChild(n);
+        } else if (n.nodeType === 1 && n.tagName !== 'BR') parte(n, cta);
+      });
+    };
+    const titulares = [...document.querySelectorAll('section h2')];
+    titulares.forEach(h => parte(h, { n: 0 }));
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('arde'); io.unobserve(e.target); } }), { threshold: 0.35 });
+    titulares.forEach(h => io.observe(h));
+  }
+
+  // ── Cifras que cuentan hasta su valor al aparecer (se paran si el texto cambia, p. ej. mensual/anual)
+  {
+    const cuenta = el => {
+      const txt = el.textContent, m = txt.match(/\d+(?:,\d+)?/);
+      if (!m || pausa) return;
+      const fin = parseFloat(m[0].replace(',', '.')), dec = (m[0].split(',')[1] || '').length;
+      const pre = txt.slice(0, m.index), post = txt.slice(m.index + m[0].length);
+      const fmt = v => pre + v.toLocaleString('es-ES', { minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: false }) + post;
+      const espera = document.documentElement.classList.contains('entrada') ? 2500 : 150;
+      let escrito = fmt(0); el.textContent = escrito;
+      const t0 = performance.now() + espera, dur = 1500;
+      const paso = now => {
+        if (el.textContent !== escrito) return;
+        const k = Math.max(0, Math.min(1, (now - t0) / dur)), e = 1 - Math.pow(1 - k, 3);
+        escrito = k >= 1 ? txt : fmt(fin * e); el.textContent = escrito;
+        if (k < 1) requestAnimationFrame(paso);
+      };
+      requestAnimationFrame(paso);
+    };
+    if (animado) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { cuenta(e.target); io.unobserve(e.target); } }), { threshold: 0.6 });
+      document.querySelectorAll('.fig1 .num, .precio .num').forEach(el => io.observe(el));
+    }
+  }
+
+  // ── Capturas que se inclinan hacia el ratón
+  if (animado && matchMedia('(pointer:fine)').matches) {
+    document.querySelectorAll('#carril img, .final > img').forEach(img => {
+      img.addEventListener('pointermove', e => {
+        if (pausa || img.closest('.r:not(.visto)')) return;
+        const r = img.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        img.style.transition = 'transform .12s ease-out';
+        img.style.transform = 'perspective(900px) rotateY(' + (x * 9).toFixed(2) + 'deg) rotateX(' + (-y * 7).toFixed(2) + 'deg) scale(1.025)';
+      });
+      img.addEventListener('pointerleave', () => { img.style.transition = 'transform .6s cubic-bezier(.2,.7,.2,1)'; img.style.transform = ''; });
+    });
+  }
+
+  // ── Chispas: una estela suave bajo el ratón y un chispazo al pulsar un botón
+  if (ch.enPunto) {
+    if (matchMedia('(pointer:fine)').matches) {
+      let ult = 0;
+      addEventListener('pointermove', e => {
+        if (pausa || e.pointerType !== 'mouse') return;
+        const t = performance.now(); if (t - ult < 45) return; ult = t;
+        ch.enPunto(e.clientX, e.clientY, 1, 0.5);
+      }, { passive: true });
+    }
+    document.addEventListener('click', e => {
+      const b = !pausa && e.target.closest && e.target.closest('.btn,.ico,.motor');
+      if (!b) return;
+      const r = b.getBoundingClientRect(), teclado = e.detail === 0;
+      ch.enPunto(teclado ? r.left + r.width / 2 : e.clientX, teclado ? r.top + r.height / 2 : e.clientY, 18, 1);
+    });
+  }
+
+  // Gracias por descargar. En la web (página suelta) la descarga empieza EN ESTA MISMA PESTAÑA: el
+  // servidor responde «adjunto», así que el navegador baja el archivo y la página no se va a ningún
+  // sitio. Dentro de un visor (iframe, p. ej. la app de Claude) se deja la pestaña nueva del enlace:
+  // un iframe aislado no puede descargar. No sabemos el progreso real ni cuándo termina (otro dominio,
+  // sin permiso de lectura) y ninguna web puede abrir carpetas ni ejecutar archivos del ordenador:
+  // por eso la flecha señala la lista de descargas del navegador, que es donde se abre.
+  let enMarco = true; try { enMarco = window.top !== window.self; } catch (e) {}
+  const enWindows = /Windows/i.test(navigator.userAgent) || (navigator.userAgentData && /Windows/i.test(navigator.userAgentData.platform || ''));
+  const gr = $('gracias'), grEstado = $('gr-estado'), grTexto = grEstado.querySelector('span');
+  let fuegoGr = null, grTimers = [], grVuelta = null;
+  const grLimpia = () => { grTimers.forEach(clearTimeout); grTimers = []; };
+  const grEstadoPon = (txt, ya) => { grTexto.textContent = txt; grEstado.classList.toggle('ya', !!ya); };
+  const grFocos = () => [...gr.querySelectorAll('a[href],button')];
+  const TXT = {
+    aqui: { k: 'Gracias por descargar REOR', lead: 'Tu descarga empieza en unos instantes. Son algo más de 400 MB: según tu conexión, unos minutos.',
+      ya: 'Tu navegador está bajando REOR. Cuando termine, pulsa el archivo en su lista de descargas, arriba a la derecha (o Ctrl+J).' },
+    fuera: { k: 'Gracias por descargar REOR', lead: 'La descarga se ha abierto en tu navegador. Son algo más de 400 MB: según tu conexión, unos minutos.',
+      ya: 'Búscala en la lista de descargas de tu navegador (Ctrl+J) y ábrela desde ahí cuando termine.' },
+    otro: { k: 'Gracias por elegir REOR', lead: 'REOR es para Windows 10 y 11 de 64 bits. Entra en esta página desde tu ordenador y descárgalo allí.',
+      ya: 'Desde este dispositivo no se ha descargado nada.' }
+  };
+  const abreGracias = (origen, modo) => {
+    grLimpia(); grVuelta = origen;
+    const t = TXT[modo];
+    $('gr-k').textContent = t.k; $('gr-lead').textContent = t.lead;
+    $('gr-otra').firstChild.textContent = modo === 'otro' ? '¿Lo quieres aquí de todos modos? ' : '¿No ha empezado? ';
+    $('gr-otra-a').textContent = modo === 'otro' ? 'Descargar igualmente' : 'Descárgalo otra vez';
+    gr.classList.toggle('flecha', modo === 'aqui');
+    $('gr-flecha').classList.remove('ve');
+    grEstadoPon(modo === 'otro' ? t.ya : 'Preparando la descarga…', modo === 'otro');
+    gr.hidden = false;
+    document.documentElement.classList.add('gr-on');
+    if (!fuegoGr) fuegoGr = enciende($('fuego3'), { climb: 0.52, climbV: 0.5, lean: 0, heat: 1.12, desfase: 3, subida: 3600, pico: 2.05 });
+    if (fuegoGr) fuegoGr.aviva();
+    gr.classList.remove('abierta'); void gr.offsetWidth;
+    requestAnimationFrame(() => gr.classList.add('abierta'));
+    if (ch.aviva) { grTimers.push(setTimeout(() => ch.aviva(innerWidth < 700 ? 50 : 110), 380), setTimeout(() => ch.aviva(innerWidth < 700 ? 25 : 50), 1300)); }
+    if (modo !== 'otro') grTimers.push(setTimeout(() => { grEstadoPon(t.ya, true); $('gr-flecha').classList.add('ve'); toca('guardado'); }, 2600));
+    $('gr-t').focus({ preventScroll: true });
+  };
+  const cierraGracias = () => {
+    if (gr.hidden) return;
+    grLimpia(); gr.classList.remove('abierta');
+    grTimers.push(setTimeout(() => { gr.hidden = true; document.documentElement.classList.remove('gr-on'); }, reduce ? 0 : 400));
+    if (grVuelta && grVuelta.isConnected && !gr.contains(grVuelta)) grVuelta.focus({ preventScroll: true });
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[data-descarga]');
+    if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const reintento = !gr.hidden;
+    // Fuera de Windows (móvil, Mac): no se bajan 400 MB que no sirven; con «Descargar igualmente», sí
+    if (!enWindows && !reintento) { e.preventDefault(); abreGracias(a, 'otro'); return; }
+    const modo = enMarco ? 'fuera' : 'aqui';
+    if (!enMarco) e.preventDefault();
+    if (!reintento) abreGracias(a, modo);
+    else { grLimpia(); grEstadoPon(TXT[modo].ya, true); if (ch.aviva) ch.aviva(40); }
+    if (!enMarco) location.href = a.href;
+  });
+  $('gr-volver').addEventListener('click', cierraGracias);
+  gr.addEventListener('click', e => { if (e.target === gr) cierraGracias(); });
+  gr.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); cierraGracias(); return; }
+    if (e.key !== 'Tab') return;
+    const f = grFocos(), i = f.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+  });
+
+  // Borde que se enciende hacia el ratón (Glowing Effect): ángulo con salida suave de 2 s
+  const bordes = [...document.querySelectorAll('.ge')].map(el => ({ el, a: 0, de: 0, a_: 0, t: 0 }));
+  let girando = false, ultimo = null;
+  const gira = now => {
+    girando = false;
+    for (const b of bordes) {
+      if (b.t === 0) continue;
+      const k = Math.min(1, (now - b.t) / (reduce ? 1 : 2000)), e = k >= 1 ? 1 : 1 - Math.pow(2, -10 * k);
+      b.a = b.de + (b.a_ - b.de) * e; b.el.style.setProperty('--start', b.a.toFixed(2));
+      if (k < 1) girando = true; else b.t = 0;
+    }
+    if (girando) requestAnimationFrame(gira);
+  };
+  const mira = ev => {
+    if (ev) ultimo = [ev.clientX, ev.clientY];
+    if (!ultimo) return;
+    const [px, py] = ultimo, now = performance.now();
+    for (const b of bordes) {
+      const r = b.el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, cerca = 64;
+      const dentro = px > r.left - cerca && px < r.right + cerca && py > r.top - cerca && py < r.bottom + cerca;
+      b.el.style.setProperty('--active', dentro ? '1' : '0');
+      if (!dentro) continue;
+      const objetivo = 180 * Math.atan2(py - cy, px - cx) / Math.PI + 90;
+      const dif = ((objetivo - b.a + 180) % 360 + 360) % 360 - 180;
+      b.de = b.a; b.a_ = b.a + dif; b.t = now;
+    }
+    if (!girando) { girando = true; requestAnimationFrame(gira); }
+  };
+  addEventListener('pointermove', mira, { passive: true });
+  addEventListener('scroll', () => mira(), { passive: true });
+
+  // Brillo que sigue al ratón en las tarjetas
+  document.querySelectorAll('.card,.caja').forEach(c => c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect(); c.style.setProperty('--x', (e.clientX - r.left) + 'px'); c.style.setProperty('--y', (e.clientY - r.top) + 'px');
+  }));
+}
+
+// Formulario de contacto (14-dic): sin servidor. Monta el mensaje y abre WhatsApp o el correo; el número y el
+// correo salen del pie (#contacto), igual que la burbuja, para que solo haya un sitio donde cambiarlos.
+(function () {
+  const f = document.getElementById('f-pide'), pie = document.getElementById('contacto');
+  if (!f || !pie) return;
+  const n = String(pie.dataset.whatsapp || '').replace(/\D/g, ''), correo = String(pie.dataset.correo || '').trim();
+  const hayWa = n.length >= 8 && n.length <= 15, hayMail = correo.indexOf('@') > 0;
+  const bWa = document.getElementById('f-wa'), bMail = document.getElementById('f-mail');
+  const nombre = document.getElementById('f-nombre'), err = document.getElementById('f-nombre-err'), ok = document.getElementById('f-ok');
+  if (!hayWa) { bWa.hidden = true; bMail.classList.add('p'); }
+  if (!hayMail) bMail.hidden = true;
+  document.querySelectorAll('a[data-plan]').forEach((a) => a.addEventListener('click', () => {
+    const r = f.querySelector('input[name=plan][value="' + a.dataset.plan + '"]'); if (r) r.checked = true;
+  }));
+  const texto = () => {
+    const v = (k) => String((f.elements[k] && f.elements[k].value) || '').replace(/\s+/g, ' ').trim();
+    const lineas = ['Hola, soy ' + v('nombre') + '. Quiero información de REOR.', '· Plan: ' + v('plan')];
+    if (v('canal')) lineas.push('· Canal o temática: ' + v('canal'));
+    if (v('videos')) lineas.push('· Vídeos al mes: ' + v('videos'));
+    const m = String(f.elements.mensaje.value || '').trim(); if (m) lineas.push('', m);
+    return lineas.join('\n');
+  };
+  nombre.addEventListener('input', () => { if (nombre.value.trim().length >= 2) { nombre.removeAttribute('aria-invalid'); err.textContent = ''; } });
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (nombre.value.trim().length < 2) {
+      nombre.setAttribute('aria-invalid', 'true'); err.textContent = 'Dinos tu nombre para saber a quién contestamos.'; nombre.focus(); return;
+    }
+    const via = (e.submitter && e.submitter.dataset.via) || (hayWa ? 'wa' : 'mail'), t = texto();
+    const url = via === 'wa' && hayWa ? 'https://wa.me/' + n + '?text=' + encodeURIComponent(t)
+      : 'mailto:' + correo + '?subject=' + encodeURIComponent('Información de REOR — ' + nombre.value.trim()) + '&body=' + encodeURIComponent(t);
+    ok.hidden = false; ok.textContent = '';
+    ok.append(via === 'wa' && hayWa ? 'Se ha abierto WhatsApp con tu mensaje: pulsa enviar allí. ¿No se ha abierto? ' : 'Se ha abierto tu correo con el mensaje: pulsa enviar allí. ¿No se ha abierto? ');
+    const a = document.createElement('a'); a.href = url; a.textContent = 'Ábrelo desde aquí'; if (via === 'wa') { a.target = '_blank'; a.rel = 'noopener'; }
+    ok.append(a, '.');
+    // sin «noopener» en window.open: con él siempre devuelve null y no se sabría si el navegador lo bloqueó
+    if (via === 'wa' && hayWa) { const w = window.open(url, '_blank'); if (w) { try { w.opener = null; } catch (e2) {} } else location.href = url; }
+    else location.href = url;
+  });
+})();
+
+// v1.0.332 · WhatsApp de soporte: el número sale de data-whatsapp del pie (el mismo que reor_contacto.py;
+// test_contacto_v332 lo comprueba). Vacío: no hay WhatsApp en la web, solo el correo.
+(function () {
+  const pie = document.getElementById('contacto');
+  const n = pie ? String(pie.dataset.whatsapp || '').replace(/\D/g, '') : '';
+  if (n.length < 8 || n.length > 15) return;
+  const url = 'https://wa.me/' + n + '?text=' + encodeURIComponent('Hola, os escribo desde la web de REOR. Te cuento: ');
+  const ico = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>';
+  const enlace = document.createElement('a');
+  enlace.href = url; enlace.target = '_blank'; enlace.rel = 'noopener'; enlace.textContent = 'WhatsApp';
+  pie.appendChild(enlace);
+  document.documentElement.classList.add('con-wa');
+  const b = document.createElement('a');
+  b.className = 'wa-burbuja'; b.href = url; b.target = '_blank'; b.rel = 'noopener';
+  b.setAttribute('aria-label', 'Escríbenos por WhatsApp');
+  b.innerHTML = ico + '<span>¿Dudas? WhatsApp</span>';
+  document.body.appendChild(b);
+})();
+</script>
+</body>
+</html>
